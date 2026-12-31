@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "닥터SOD 멤버스 몰",
+  "short_name": "닥터SOD 몰",
+  "description": "닥터SOD 멤버스 몰 — 회원 전용 프라이빗 스토어",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#102320",
+  "theme_color": "#102320",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

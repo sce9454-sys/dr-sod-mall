@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#102320">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="닥터SOD 몰">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="닥터SOD 몰">
 <title>닥터SOD 멤버스 몰</title>
 <script>
 /* ============================================================
@@ -468,6 +477,40 @@ img,svg{max-width:100%}
 .kakao-panel .btn{height:46px;font-size:13.5px;border-radius:13px;width:100%}
 body.overlay-open .kakao-fab,body.overlay-open .kakao-panel{opacity:0;visibility:hidden;pointer-events:none}
 
+/* ============ PWA (홈 화면 앱 설치) ============ */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:0;height:env(safe-area-inset-top);background:#102320;z-index:200;pointer-events:none}
+.hdr{top:env(safe-area-inset-top)}
+.gate{padding-top:calc(28px + env(safe-area-inset-top))}
+.foot-install{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.foot-install-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#E2CB9C 0%,#B8955A 100%);color:#102320;font-size:13px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 10px 24px rgba(0,0,0,.26);transition:filter .2s,transform .15s}
+.foot-install-btn:hover{filter:brightness(1.06)}
+.foot-install-btn:active{transform:translateY(1px)}
+.foot-install-btn svg{width:16px;height:16px;flex:none}
+.foot-install-sub{font-size:11.5px;color:rgba(246,247,244,.5);line-height:1.5}
+body.is-standalone .foot-install-btn{display:none}
+body.is-standalone .foot-install-sub{color:var(--gold-2)}
+
+/* 앱 설치 안내 모달 */
+.modal-install{z-index:95}
+.sheet-install{position:relative;z-index:1;width:min(560px,100%);max-height:min(92vh,860px);background:#fff;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:var(--shadow-lg);transform:translateY(14px) scale(.985);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.modal.open .sheet-install{transform:none}
+.in-os-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.in-os{padding:13px 14px;border-radius:14px;background:var(--ivory);border:1px solid var(--line-2)}
+.in-os-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.in-os-ic{width:30px;height:30px;flex:none;border-radius:10px;background:var(--forest);color:var(--gold-2);display:grid;place-items:center}
+.in-os-ic svg{width:16px;height:16px}
+.in-os-head b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+.in-os-head span{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
+.in-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.in-steps li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#33403B;word-break:keep-all}
+.in-steps li i{font-style:normal;flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--emerald);color:#fff;font-size:10.5px;font-weight:800;display:inline-grid;place-items:center}
+.in-steps li b{font-weight:800;color:var(--ink)}
+.in-tip{margin:0 0 4px;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+.in-tip b{color:var(--ink);font-weight:800}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 980px){
   .hero-meta{gap:8px}
@@ -568,6 +611,11 @@ body.overlay-open .kakao-fab,body.overlay-open .kakao-panel{opacity:0;visibility
   .guide-foot .btn{height:50px;font-size:13.5px}
   .modal-guide{align-items:flex-end;padding:0}
   .sheet-guide{width:100%;max-height:92vh;border-radius:24px 24px 0 0}
+  .modal-install{align-items:flex-end;padding:0}
+  .sheet-install{width:100%;max-height:92vh;border-radius:24px 24px 0 0}
+  .foot-install{justify-content:flex-start;gap:8px;margin-top:12px}
+  .foot-install-btn{height:38px;padding:0 16px;font-size:12.5px}
+  .in-os{padding:12px 12px}
   .kakao-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
   .kfab-btn{height:48px;padding:0 15px 0 8px;gap:6px;font-size:12.5px}
   .kfab-ic{width:32px;height:32px}
@@ -754,6 +802,13 @@ body.overlay-open .kakao-fab,body.overlay-open .kakao-panel{opacity:0;visibility
         <div data-cfg="contactLabel">주문·문의: 운영자 카카오톡 / 문자</div>
         <div class="foot-bank"><b>입금 계좌</b><span data-cfg="bankInfo">농협 352-2397-4314-03 (예금주: 심주은)</span><button type="button" class="mini-copy" data-copy-bank="1" aria-label="입금 계좌 복사">계좌 복사</button></div>
         <div><a class="foot-link" id="footPartnerLink" data-partner-link href="https://resod.co.kr/index.php?uid=sod9454" target="_blank" rel="noopener noreferrer">공식몰에서 직접 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></a></div>
+        <div class="foot-install">
+          <button type="button" class="foot-install-btn" data-install-app="1" aria-label="홈 화면에 앱 설치">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M5 20h14"/></svg>
+            <span>홈 화면에 앱 설치</span>
+          </button>
+          <span class="foot-install-sub" data-install-sub>주소창 없이 앱처럼 열립니다</span>
+        </div>
       </div>
     </div>
     <div class="foot-note">
@@ -918,6 +973,62 @@ body.overlay-open .kakao-fab,body.overlay-open .kakao-panel{opacity:0;visibility
     </div>
     <div class="guide-foot">
       <a class="btn btn-gold btn-block" id="guidePartnerLink" data-partner-link href="https://resod.co.kr/index.php?uid=sod9454" target="_blank" rel="noopener noreferrer">추천링크로 공식몰 가입·구매하러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 홈 화면 앱 설치 안내 모달 ================= -->
+<div class="modal modal-install" id="installModal" aria-hidden="true">
+  <div class="modal-bg" data-close="install"></div>
+  <div class="sheet-install" role="dialog" aria-modal="true" aria-labelledby="iTitle">
+    <div class="guide-head">
+      <div>
+        <span class="cat-eyebrow">ADD TO HOME SCREEN</span>
+        <h3 id="iTitle">홈 화면에 앱 설치</h3>
+        <p>닥터SOD 몰을 휴대폰 홈 화면에 아이콘으로 추가하면 주소창 없이 앱처럼 열립니다.</p>
+      </div>
+      <button class="icon-btn" id="installClose" type="button" aria-label="앱 설치 안내 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="guide-body">
+      <div class="in-os-list">
+        <div class="in-os">
+          <div class="in-os-head">
+            <div class="in-os-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l10 8-10 8V4z"/></svg></div>
+            <div><b>안드로이드 · Chrome</b><span>크롬 브라우저에서 진행해 주세요</span></div>
+          </div>
+          <ol class="in-steps">
+            <li><i>1</i><span>주소창 오른쪽 <b>⋮</b> 메뉴를 눌러 주세요.</span></li>
+            <li><i>2</i><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택해 주세요.</span></li>
+            <li><i>3</i><span><b>설치</b>를 누르면 홈 화면에 닥터SOD 몰 아이콘이 생깁니다.</span></li>
+          </ol>
+        </div>
+        <div class="in-os">
+          <div class="in-os-head">
+            <div class="in-os-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+            <div><b>아이폰 · Safari</b><span>사파리 브라우저에서 진행해 주세요</span></div>
+          </div>
+          <ol class="in-steps">
+            <li><i>1</i><span>화면 아래(또는 위)의 <b>공유</b> 버튼을 눌러 주세요.</span></li>
+            <li><i>2</i><span>메뉴에서 <b>홈 화면에 추가</b>를 선택해 주세요.</span></li>
+            <li><i>3</i><span>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</span></li>
+          </ol>
+        </div>
+        <div class="in-os">
+          <div class="in-os-head">
+            <div class="in-os-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg></div>
+            <div><b>PC · Chrome / Edge</b><span>컴퓨터에서도 앱처럼 설치할 수 있어요</span></div>
+          </div>
+          <ol class="in-steps">
+            <li><i>1</i><span>주소창 오른쪽의 <b>설치</b> 아이콘을 누르거나 메뉴에서 <b>앱으로 설치</b>를 선택해 주세요.</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="in-tip">• 카카오톡·인스타그램 등 앱 안에서 열린 브라우저라면 오른쪽 위 메뉴의 <b>다른 브라우저로 열기</b>로 Chrome 또는 Safari에서 진행해 주세요.</p>
+    </div>
+    <div class="guide-foot">
+      <button class="btn btn-gold btn-block" id="installCloseBtn" type="button">확인</button>
     </div>
   </div>
 </div>
@@ -1481,7 +1592,8 @@ function syncScrollLock(){
   const anyOpen = $("cartDrawer").classList.contains("open")
     || $("detailModal").classList.contains("open")
     || $("orderModal").classList.contains("open")
-    || $("guideModal").classList.contains("open");
+    || $("guideModal").classList.contains("open")
+    || ($("installModal") && $("installModal").classList.contains("open"));
   document.body.classList.toggle("no-scroll", anyOpen);
   // 장바구니·모달이 열리면 우측 하단 카톡 문의 버튼은 뒤로 가려 겹치지 않게 함
   document.body.classList.toggle("overlay-open", anyOpen);
@@ -1915,6 +2027,83 @@ function init(){
   }
 }
 init();
+</script>
+<script>
+/* ============================================================
+   PWA: 서비스 워커 등록 · 홈 화면에 앱 설치
+   ============================================================ */
+(function(){
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  if(standalone) document.body.classList.add("is-standalone");
+
+  // 서비스 워커 등록 (http/https에서만)
+  if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(err){
+        console.warn("[PWA] service worker registration failed:", err);
+      });
+    });
+  }
+
+  var deferredPrompt = null;
+  var installModal = $("installModal");
+  var installSub = document.querySelector("[data-install-sub]");
+
+  function openInstall(){
+    if(!installModal) return;
+    closeKakao();
+    installModal.classList.add("open");
+    installModal.setAttribute("aria-hidden", "false");
+    syncScrollLock();
+  }
+  function closeInstall(){
+    if(!installModal) return;
+    installModal.classList.remove("open");
+    installModal.setAttribute("aria-hidden", "true");
+    syncScrollLock();
+  }
+  function onInstallClick(){
+    if(deferredPrompt){
+      var promptEvent = deferredPrompt;
+      deferredPrompt = null;
+      try{
+        promptEvent.prompt();
+        if(promptEvent.userChoice && promptEvent.userChoice.then){
+          promptEvent.userChoice.then(function(choice){
+            if(choice && choice.outcome === "accepted") toast("홈 화면에 앱을 추가하고 있습니다");
+          }).catch(function(){});
+        }
+      }catch(e){ openInstall(); }
+    } else {
+      openInstall();
+    }
+  }
+
+  document.querySelectorAll("[data-install-app]").forEach(function(btn){
+    btn.addEventListener("click", onInstallClick);
+  });
+  if(installModal){
+    $("installClose").addEventListener("click", closeInstall);
+    $("installCloseBtn").addEventListener("click", closeInstall);
+    installModal.querySelector(".modal-bg").addEventListener("click", closeInstall);
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && installModal.classList.contains("open")) closeInstall();
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if(installSub) installSub.textContent = "이 기기에 바로 설치할 수 있어요";
+  });
+  window.addEventListener("appinstalled", function(){
+    deferredPrompt = null;
+    document.body.classList.add("is-standalone");
+    if(installSub) installSub.textContent = "홈 화면에 설치되었습니다";
+    toast("홈 화면에 앱이 설치되었습니다");
+  });
+  if(standalone && installSub) installSub.textContent = "홈 화면에서 앱으로 실행 중입니다";
+})();
 </script>
 </body>
 </html>
