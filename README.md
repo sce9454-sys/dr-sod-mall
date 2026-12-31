@@ -11,7 +11,7 @@
 
 - `index.html` — 몰 페이지 (단일 파일)
 - `manifest.json` — PWA 매니페스트 (앱 이름·색상·아이콘)
-- `sw.js` — 서비스 워커 (network-first, 오프라인 시 캐시 폴백, 캐시 `dr-sod-mall-v1`)
+- `sw.js` — 서비스 워커 (network-first, 오프라인 시 캐시 폴백, 캐시 `dr-sod-mall-v2`)
 - `icon-192.png`, `icon-512.png` — 앱 아이콘
 - `icon-512-maskable.png` — 안전 여백을 둔 마스커블 아이콘
 - `apple-touch-icon.png` — 아이폰 홈 화면용 아이콘 (180×180)

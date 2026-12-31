@@ -3,7 +3,7 @@
    - network-first: 항상 최신 index.html을 받아오고, 오프라인일 때만 캐시로 폴백
    - 설치 요건(매니페스트 + 서비스 워커) 충족용으로 가볍게 동작
    ============================================================ */
-const CACHE_NAME = "dr-sod-mall-v1";
+const CACHE_NAME = "dr-sod-mall-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
