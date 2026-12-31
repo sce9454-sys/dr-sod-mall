@@ -364,6 +364,8 @@ img,svg{max-width:100%}
 .order-foot .btn{width:100%;height:52px}
 .order-foot .btn.btn-ghost{height:42px;font-size:13px;margin-bottom:8px}
 .kakao-send-hint{margin:7px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);font-weight:600;text-align:center}
+/* 주문서 모달이 열려 있을 때는 토스트를 하단 버튼 영역 위로 띄워 버튼·안내문을 가리지 않게 */
+body.order-open .toast{bottom:calc(178px + env(safe-area-inset-bottom))}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:120;background:#102320;color:#F6F7F4;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:600;
@@ -1617,6 +1619,8 @@ function syncScrollLock(){
   document.body.classList.toggle("no-scroll", anyOpen);
   // 장바구니·모달이 열리면 우측 하단 카톡 문의 버튼은 뒤로 가려 겹치지 않게 함
   document.body.classList.toggle("overlay-open", anyOpen);
+  // 주문서 모달에서는 토스트를 하단 버튼 영역 위로 (버튼·안내문 비가림)
+  document.body.classList.toggle("order-open", $("orderModal").classList.contains("open"));
 }
 
 /* ============================================================
