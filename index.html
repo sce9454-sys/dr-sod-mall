@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102320">
+<title>닥터SOD 멤버스 몰</title>
+<script>
+/* ============================================================
+   MALL_CONFIG — 이 객체의 값만 고치면 몰 설정이 바뀝니다.
+   ============================================================ */
+const MALL_CONFIG = {
+  mallName: "닥터SOD 멤버스 몰",            // 상단·잠금 화면·주문서에 표시되는 몰 이름
+  inviteCodes: ["SOD2027"],                  // 초대코드 목록 (대소문자 구분 없이 비교)
+  showPreviewHint: false,                     // 잠금 화면에 체험 초대코드 안내 표시
+  freeShippingThreshold: 100000,             // 무료배송 기준 금액(원)
+  shippingFee: 3000,                         // 기본 배송비(원)
+  contactLabel: "주문·문의: 운영자 카카오톡 / 문자",
+  bankInfo: "농협 352-2397-4314-03 (예금주: 심주은)",   // 입금 계좌 (주문서·푸터·상세에 표시)
+  partnerUrl: "https://resod.co.kr/index.php?uid=sod9454", // 운영자 리쏘드 공식 파트너 링크(추천링크)
+  referrerId: "sod9454",                     // 공식몰 회원가입 시 확인·입력할 추천인 ID
+  kakaoOpenChatUrl: "https://invite.kakao.com/tc/U7Xp2aCopy",                      // 카카오톡 오픈채팅 주소 (주소를 넣으면 문의창에 '오픈채팅 열기' 버튼이 나타남)
+  contactNote: "카카오톡 오픈채팅 주소 등록 전입니다. 운영자께 링크를 요청해 주세요." // 오픈채팅 주소가 비어 있을 때 문의창에 표시
+};
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --forest:#102320;
+  --forest-2:#173129;
+  --ivory:#F6F7F4;
+  --white:#ffffff;
+  --gold:#B8955A;
+  --gold-2:#D9BE8A;
+  --gold-dark:#9A7B45;
+  --emerald:#1D6A5B;
+  --emerald-2:#2E8B77;
+  --emerald-soft:#E7F0EC;
+  --rose:#C98F8A;
+  --ink:#102320;
+  --muted:#64706B;
+  --line:rgba(16,35,32,.11);
+  --line-2:rgba(16,35,32,.06);
+  --shadow-sm:0 6px 20px rgba(16,35,32,.06);
+  --shadow-md:0 18px 44px rgba(16,35,32,.10);
+  --shadow-lg:0 30px 80px rgba(8,20,18,.24);
+  --font:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--ivory);color:var(--ink);letter-spacing:-.01em;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.no-scroll{overflow:hidden}
+button,input,textarea{font-family:inherit}
+button{-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+::selection{background:rgba(184,149,90,.3)}
+
+/* ============ GATE (초대코드 잠금 화면) ============ */
+.gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:28px 20px;overflow-y:auto;
+  background:
+    radial-gradient(900px 620px at 10% 8%,rgba(29,106,91,.58),transparent 62%),
+    radial-gradient(820px 620px at 92% 96%,rgba(184,149,90,.26),transparent 60%),
+    linear-gradient(160deg,#0B1A17 0%,#102320 55%,#0D1F1B 100%);
+  color:var(--ivory)}
+.gate::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 72%);mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 72%)}
+.gate::after{content:"";position:absolute;right:-140px;top:-160px;width:560px;height:560px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(217,190,138,.14);box-shadow:0 0 0 70px rgba(217,190,138,.03),0 0 0 140px rgba(217,190,138,.02)}
+.gate-card{position:relative;width:min(432px,100%);padding:40px 34px 28px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+  border:1px solid rgba(217,190,138,.28);border-radius:28px;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 44px 110px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09)}
+.gate-card.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}
+  40%,60%{transform:translateX(7px)}
+}
+.gate-mark{width:66px;height:66px;margin:0 auto 18px}
+.gate-mark svg{width:100%;height:100%;display:block}
+.gate-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.3em;color:var(--gold-2);margin-bottom:10px}
+.gate-title{margin:0;font-size:29px;font-weight:800;letter-spacing:-.02em;color:#FBFBF8;line-height:1.3}
+.gate-desc{margin:12px 0 26px;font-size:13.5px;line-height:1.7;color:rgba(246,247,244,.62);word-break:keep-all}
+.gate-form{margin:0}
+.gate-field{text-align:left}
+.gate-field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--gold-2);margin:0 0 8px 4px}
+.code-wrap{display:flex;gap:8px}
+#inviteInput{flex:1;min-width:0;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(7,18,16,.6);color:#fff;
+  padding:0 16px;font-size:16px;font-weight:600;letter-spacing:.1em;outline:none;transition:border-color .2s,box-shadow .2s}
+#inviteInput::placeholder{color:rgba(246,247,244,.34);letter-spacing:0;font-weight:400;font-size:14px}
+#inviteInput:focus{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(184,149,90,.18)}
+.gate-field.invalid #inviteInput{border-color:#D08A7A;box-shadow:0 0 0 4px rgba(208,138,122,.16)}
+.gate-btn{height:52px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;font-weight:800;font-size:15px;color:#102320;white-space:nowrap;
+  background:linear-gradient(135deg,#E2CB9C 0%,#B8955A 100%);box-shadow:0 12px 26px rgba(184,149,90,.3);transition:transform .15s,filter .2s}
+.gate-btn:hover{filter:brightness(1.06)}
+.gate-btn:active{transform:translateY(1px)}
+.gate-err{min-height:20px;margin:10px 4px 0;font-size:12.5px;font-weight:600;color:#F0B1A4;line-height:1.5}
+.gate-hint{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:7px 15px;border-radius:999px;border:1px dashed rgba(217,190,138,.42);
+  background:rgba(184,149,90,.09);color:var(--gold-2);font-size:12px;letter-spacing:.01em}
+.gate-hint strong{font-weight:800;letter-spacing:.12em;color:#F0DDB8}
+.gate-foot{margin:22px 0 0;font-size:11.5px;line-height:1.7;color:rgba(246,247,244,.4)}
+
+/* ============ HEADER ============ */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(246,247,244,.86);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);border-bottom:1px solid var(--line-2)}
+.hdr-in{max-width:1200px;margin:0 auto;height:68px;padding:0 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:36px;height:36px;flex:none;display:block}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;color:var(--ink);line-height:1.25}
+.brand-sub{font-size:9px;letter-spacing:.24em;color:var(--gold-dark);font-weight:700;margin-top:2px}
+.hdr-spacer{flex:1}
+.hdr-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+.hdr-btn:hover{border-color:rgba(16,35,32,.26);box-shadow:var(--shadow-sm)}
+.hdr-btn svg{width:17px;height:17px;flex:none}
+.hdr-btn.cart-link{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
+.hdr-btn.cart-link:hover{background:var(--forest-2)}
+.cart-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#D9BE8A,#B8955A);color:#102320;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;letter-spacing:0}
+.cart-badge.bump{animation:bump .32s ease}
+@keyframes bump{50%{transform:scale(1.32)}}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;color:var(--ivory);
+  background:
+    radial-gradient(720px 360px at 90% -10%,rgba(29,106,91,.62),transparent 66%),
+    radial-gradient(520px 320px at 102% 110%,rgba(184,149,90,.20),transparent 62%),
+    linear-gradient(180deg,#102320 0%,#0E201C 55%,#132A24 100%)}
+.hero::after{content:"";position:absolute;right:-130px;top:-190px;width:520px;height:520px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(217,190,138,.14);box-shadow:0 0 0 56px rgba(217,190,138,.03),inset 0 0 0 86px rgba(217,190,138,.022)}
+.hero-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:24px 24px 38px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.26em;color:var(--gold-2);margin-bottom:9px}
+.hero-eyebrow::before{content:"";width:26px;height:1px;background:var(--gold-2);opacity:.85}
+.hero h1{margin:0;font-size:clamp(23px,2.6vw,32px);line-height:1.3;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.br-m{display:none}
+.hero-sub{margin:8px 0 0;font-size:13.5px;line-height:1.65;color:rgba(246,247,244,.66);max-width:620px;word-break:keep-all}
+.hero-meta{display:flex;gap:10px;flex:none}
+.hstat{padding:10px 15px;border-radius:14px;border:1px solid rgba(217,190,138,.22);background:rgba(255,255,255,.05);min-width:96px}
+.hstat b{display:block;font-size:18px;font-weight:800;color:#FBFBF8;letter-spacing:-.015em;line-height:1.25;white-space:nowrap}
+.hstat span{display:block;font-size:11px;color:rgba(246,247,244,.54);margin-top:3px;white-space:nowrap}
+
+/* ============ PERKS ============ */
+.perks{max-width:1200px;margin:-24px auto 0;padding:0 24px;position:relative;z-index:2}
+.perks-in{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line-2);border-radius:18px;box-shadow:var(--shadow-md);padding:11px 6px}
+.perk{display:flex;align-items:center;gap:11px;padding:3px 16px;min-width:0}
+.perk + .perk{border-left:1px solid var(--line-2)}
+.perk-ic{width:36px;height:36px;flex:none;border-radius:11px;background:var(--emerald-soft);color:var(--emerald);display:grid;place-items:center}
+.perk-ic svg{width:19px;height:19px}
+.perk b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;line-height:1.35}
+.perk span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;line-height:1.35}
+
+/* ============ CATALOG ============ */
+.catalog{max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.cat-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:10px}
+.cat-eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:.24em;color:var(--gold-dark);margin-bottom:3px}
+.cat-title{margin:0;font-size:21px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.3}
+.cat-count{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.search{position:relative;flex:0 1 300px;display:block}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 16px 0 40px;font-size:14px;color:var(--ink);outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
+.search input:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(29,106,91,.12)}
+.search input::placeholder{color:#8B9591}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:1px 2px 7px;margin:0 -2px 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:34px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:#3E4B46;cursor:pointer;transition:.2s;white-space:nowrap}
+.tab:hover{border-color:rgba(16,35,32,.28)}
+.tab.active{background:var(--forest);border-color:var(--forest);color:var(--ivory);box-shadow:0 8px 18px rgba(16,35,32,.18);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s;outline:none}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:rgba(184,149,90,.4)}
+.card:focus-visible{box-shadow:0 0 0 3px rgba(29,106,91,.4)}
+.card-art{position:relative;aspect-ratio:4/3;background:#EEF2EE;overflow:hidden}
+.card-art .art-svg{width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card-art .art-svg svg{display:block;width:100%;height:100%}
+.card:hover .card-art .art-svg{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;z-index:2;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.05em;line-height:1.2;box-shadow:0 4px 10px rgba(16,35,32,.16)}
+.badge.b-best{background:linear-gradient(135deg,#E2CB9C,#B8955A);color:#102320}
+.badge.b-new{background:var(--emerald);color:#fff}
+.badge.b-set{background:var(--forest);color:var(--gold-2)}
+.badge.b-hot{background:#B76E63;color:#fff}
+.card-body{padding:13px 16px 14px;display:flex;flex-direction:column;flex:1}
+.card-cat{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--emerald);margin-bottom:4px;line-height:1.2}
+.card-name{margin:0;font-size:15.5px;font-weight:800;line-height:1.36;letter-spacing:-.02em;word-break:keep-all}
+.card-spec{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.42}
+.card-price{margin-top:9px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price-now{font-size:18px;font-weight:800;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
+.price-now small{font-size:12.5px;font-weight:700;margin-left:1px}
+.price-old{font-size:12px;color:#8B9591;text-decoration:line-through;white-space:nowrap}
+.price-off{font-size:12px;font-weight:800;color:#A55B4B;white-space:nowrap}
+.card-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-more{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.quick-add{height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(29,106,91,.28);background:var(--emerald-soft);color:var(--emerald);font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+.quick-add:hover{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.empty{text-align:center;padding:64px 20px;color:var(--muted)}
+.empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.empty span{font-size:13px}
+.disclaimer{margin:28px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px dashed rgba(16,35,32,.16);font-size:12px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.disclaimer b{display:inline-block;margin-right:6px;color:var(--gold-dark);font-weight:800;letter-spacing:.04em}
+
+/* ============ FOOTER ============ */
+.foot{background:var(--forest);color:rgba(246,247,244,.72);padding:38px 24px 32px}
+.foot-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:11px;color:var(--ivory);font-weight:800;font-size:15.5px}
+.foot-brand svg{width:34px;height:34px}
+.foot-info{font-size:12.5px;line-height:1.85;text-align:right}
+.foot-info b{color:var(--gold-2);font-weight:700;margin-right:6px}
+.foot-note{max-width:1200px;margin:22px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:rgba(246,247,244,.42);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ============ BUTTONS / STEPPER ============ */
+.btn{height:50px;padding:0 22px;border-radius:14px;border:0;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .2s,box-shadow .2s}
+.btn svg{width:17px;height:17px}
+.btn:active{transform:translateY(1px)}
+.btn-emerald{background:linear-gradient(135deg,#217B69,#175A4D);color:#fff;box-shadow:0 12px 26px rgba(29,106,91,.28)}
+.btn-emerald:hover{filter:brightness(1.07)}
+.btn-gold{background:linear-gradient(135deg,#E2CB9C,#B8955A);color:#102320;box-shadow:0 12px 26px rgba(184,149,90,.26)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink);height:40px;font-size:13px;padding:0 18px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-block{width:100%}
+.icon-btn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+.icon-btn svg{width:16px;height:16px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:40px;background:#fff;overflow:hidden}
+.stepper button{width:38px;height:100%;border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--ink);display:grid;place-items:center;line-height:1;padding:0}
+.stepper button:hover{background:var(--ivory)}
+.stepper .qty-val{min-width:34px;text-align:center;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stepper.sm{height:30px}
+.stepper.sm button{width:28px;font-size:15px}
+.stepper.sm .qty-val{min-width:24px;font-size:12.5px}
+
+/* ============ CART DRAWER ============ */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(8,20,18,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.scrim.show{opacity:1;visibility:visible}
+.cart{position:fixed;top:0;right:0;z-index:60;height:100vh;height:100dvh;width:min(420px,100vw);background:#fff;display:flex;flex-direction:column;
+  transform:translateX(102%);visibility:hidden;transition:transform .38s cubic-bezier(.22,.9,.3,1),visibility .38s;box-shadow:-24px 0 60px rgba(8,20,18,.26)}
+.cart.open{transform:none;visibility:visible}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 22px 16px;border-bottom:1px solid var(--line-2)}
+.cart-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px}
+.cart-count{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.cart-body{flex:1;overflow-y:auto;padding:2px 22px 10px}
+.ci{display:grid;grid-template-columns:68px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line-2)}
+.ci-thumb{width:68px;height:68px;border-radius:14px;overflow:hidden;background:var(--ivory);border:1px solid var(--line-2)}
+.ci-thumb svg{width:100%;height:100%;display:block}
+.ci-main{min-width:0}
+.ci-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ci-name{font-size:13.5px;font-weight:700;line-height:1.4;margin:0;letter-spacing:-.015em;word-break:keep-all}
+.ci-del{border:0;background:none;color:#8B9591;font-size:11.5px;cursor:pointer;padding:2px 0;flex:none;text-decoration:underline;text-underline-offset:2px}
+.ci-del:hover{color:#A55B4B}
+.ci-spec{font-size:11px;color:var(--muted);margin:3px 0 8px;line-height:1.4}
+.ci-bot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ci-price{text-align:right;font-size:13.5px;font-weight:800;white-space:nowrap}
+.ci-price small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;text-decoration:line-through;margin-top:1px}
+.cart-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:66px 10px 30px;color:var(--muted)}
+.cart-empty .ce-ic{width:64px;height:64px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;color:var(--emerald);margin-bottom:14px}
+.cart-empty .ce-ic svg{width:26px;height:26px}
+.cart-empty p{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
+.cart-empty span{font-size:12.5px;margin:6px 0 18px}
+.cart-sum{padding:16px 22px calc(20px + env(safe-area-inset-bottom));background:#FAFAF7;border-top:1px solid var(--line-2)}
+.free-bar{margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line-2)}
+.free-bar p{margin:0 0 7px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.free-bar b{color:var(--emerald);font-weight:800}
+.free-track{height:5px;border-radius:99px;background:#E8ECE9;overflow:hidden}
+.free-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1D6A5B,#2E8B77);transition:width .35s ease}
+.srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:#4B5853;margin-bottom:6px}
+.srow .save{color:var(--emerald);font-weight:700}
+.ship-note{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px}
+.srow.total{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink);font-weight:800;font-size:14.5px}
+.srow.total b{font-size:22px;letter-spacing:-.025em}
+.cart-sum .btn{margin-top:12px;height:52px}
+.cart-contact{margin:10px 0 0;font-size:11px;color:var(--muted);text-align:center;line-height:1.5}
+
+/* ============ MODALS ============ */
+.modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+.modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.modal-bg{position:absolute;inset:0;background:rgba(8,20,18,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet{position:relative;z-index:1;width:min(860px,100%);max-height:min(88vh,780px);background:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:0.9fr 1.1fr;
+  box-shadow:var(--shadow-lg);transform:translateY(14px) scale(.985);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.modal.open .sheet{transform:none}
+.sheet-art{padding:26px;background:#F2F4F0;display:flex;align-items:center;min-width:0}
+.sheet-art-inner{width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(16,35,32,.14)}
+.sheet-art-inner svg{display:block;width:100%;height:100%}
+.sheet-info{padding:34px 32px 28px;overflow-y:auto;max-height:min(88vh,780px)}
+.sheet-close{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.sheet-close:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+.sheet-close svg{width:16px;height:16px}
+.sheet-cat{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--emerald);margin-bottom:9px;flex-wrap:wrap}
+.sheet-cat .badge{position:static;box-shadow:none;font-size:10px}
+.sheet-title{margin:0;font-size:25px;font-weight:800;letter-spacing:-.025em;line-height:1.3;word-break:keep-all;padding-right:26px}
+.sheet-spec{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.sheet-desc{margin:18px 0 0;padding:13px 15px;border-radius:12px;background:var(--ivory);border:1px solid var(--line-2)}
+.mini-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-dark);margin-bottom:4px}
+.sheet-desc p{margin:0;font-size:13.5px;line-height:1.6;color:#33403B;word-break:keep-all}
+.price-box{margin-top:16px;padding:15px 17px;border-radius:14px;background:linear-gradient(180deg,#FBF9F4,#F7F4EC);border:1px solid rgba(184,149,90,.26)}
+.pb-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);margin-bottom:6px}
+.pb-row s{color:#8B9591}
+.pb-row .save-txt{color:var(--emerald);font-weight:800}
+.pb-main{display:flex;align-items:baseline;justify-content:space-between;margin-top:8px;padding-top:10px;border-top:1px dashed rgba(16,35,32,.14)}
+.pb-main .lb{font-size:12.5px;font-weight:800;color:var(--emerald);letter-spacing:.04em}
+.pb-main .val{font-size:27px;font-weight:800;letter-spacing:-.025em}
+.qty-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:16px;gap:12px}
+.qty-label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.sheet-total{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.sheet-total b{font-size:19px;font-weight:800;color:var(--ink);margin-left:5px;letter-spacing:-.02em}
+.sheet-add{margin-top:16px;height:52px}
+.sheet-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;display:flex;gap:6px}
+.sheet-note > span:first-child{color:var(--gold-dark);font-weight:800}
+
+/* order modal */
+.modal-order{z-index:80}
+.sheet-order{position:relative;z-index:1;width:min(560px,100%);max-height:min(92vh,860px);background:#fff;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:var(--shadow-lg);transform:translateY(14px) scale(.985);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.modal.open .sheet-order{transform:none}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 14px;border-bottom:1px solid var(--line-2)}
+.order-head h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.025em}
+.order-head p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.order-body{padding:18px 24px 8px;overflow-y:auto;flex:1}
+.osum{border-radius:14px;background:var(--ivory);border:1px solid var(--line-2);padding:12px 14px;margin-bottom:16px}
+.osum-item{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;color:#3E4B46;line-height:1.5}
+.osum-item > span:first-child{min-width:0;word-break:keep-all}
+.osum-item > span:last-child{white-space:nowrap;font-weight:600}
+.osum-item .qty{color:var(--muted);font-weight:500}
+.osum-total{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(16,35,32,.14);font-size:14px;font-weight:800}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#33403B;margin-bottom:6px}
+.req{color:#B4634F}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;font-size:14px;color:var(--ink);outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
+.field input::placeholder,.field textarea::placeholder{color:#98A19D}
+.field input:focus,.field textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(29,106,91,.12)}
+.field textarea{min-height:68px;resize:vertical;line-height:1.55}
+.field.invalid input,.field.invalid textarea{border-color:#C87462;box-shadow:0 0 0 4px rgba(200,116,98,.12)}
+.form-err{min-height:18px;margin:0 0 8px;font-size:12.5px;color:#B4634F;font-weight:600;line-height:1.45}
+.gen-box{margin-top:10px;border-radius:14px;border:1px solid rgba(29,106,91,.25);background:#F4F8F6;padding:12px}
+.gen-box > label{display:block;font-size:12px;font-weight:800;color:var(--emerald);margin-bottom:6px;letter-spacing:.02em}
+#orderText{width:100%;min-height:224px;border:1px solid rgba(16,35,32,.12);border-radius:10px;background:#fff;padding:12px;font-size:12.5px;line-height:1.65;color:var(--ink);resize:vertical;outline:none;display:block}
+.gen-actions{display:flex;gap:8px;margin-top:10px}
+.gen-actions .btn{height:44px;flex:1;font-size:13.5px;border-radius:12px}
+.copy-note{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+.copy-note.ok{color:var(--emerald);font-weight:700}
+.order-note{margin:12px 0 4px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.order-foot{padding:12px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:#fff}
+.order-foot .btn{width:100%;height:52px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:120;background:#102320;color:#F6F7F4;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:600;
+  box-shadow:0 16px 40px rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ PARTNER LINK / BANK COPY ============ */
+.hdr-link{background:transparent;border-color:rgba(29,106,91,.3);color:var(--emerald)}
+.hdr-link:hover{background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald)}
+.pl-short{display:none}
+.foot-bank{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.foot-bank b{color:var(--gold-2);font-weight:700;margin-right:0}
+.foot-link{display:inline-flex;align-items:center;gap:5px;margin-top:4px;color:var(--gold-2);font-size:12.5px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(217,190,138,.35);padding-bottom:1px;transition:.2s}
+.foot-link:hover{color:#fff;border-color:#fff}
+.foot-link svg{width:12px;height:12px}
+.mini-copy{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;border:1px solid rgba(29,106,91,.3);background:#fff;color:var(--emerald);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;line-height:1}
+.mini-copy:hover{background:var(--emerald-soft)}
+.foot .mini-copy{border-color:rgba(217,190,138,.38);background:rgba(184,149,90,.14);color:var(--gold-2)}
+.foot .mini-copy:hover{background:rgba(184,149,90,.26);color:#fff}
+.partner-btn{margin-top:8px;height:46px;font-size:13.5px;border-radius:14px;border:1px solid rgba(29,106,91,.3);background:#fff;color:var(--emerald);font-weight:700;text-decoration:none}
+.partner-btn:hover{background:var(--emerald-soft);border-color:var(--emerald)}
+.partner-btn svg{width:15px;height:15px}
+.bank-box{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:11px 13px;border-radius:13px;background:linear-gradient(180deg,#FBF9F4,#F7F4EC);border:1px solid rgba(184,149,90,.3)}
+.bank-box .mini-label{margin-bottom:2px}
+.bank-box strong{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);word-break:keep-all;line-height:1.4}
+.bank-box .mini-copy{flex:none;height:30px;padding:0 12px;font-size:12px}
+
+/* ============ 공식몰 회원가입 3단계 안내 ============ */
+.selectable{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.hero-btn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 19px;border-radius:999px;border:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:filter .2s,transform .15s;white-space:nowrap}
+.hero-btn svg{width:15px;height:15px}
+.hero-btn-gold{background:linear-gradient(135deg,#E2CB9C,#B8955A);color:#102320;box-shadow:0 12px 26px rgba(184,149,90,.28)}
+.hero-btn-gold:hover{filter:brightness(1.06)}
+.hero-btn-gold:active{transform:translateY(1px)}
+.hero-ref{font-size:12px;color:rgba(246,247,244,.6);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hero-ref strong{color:var(--gold-2);font-weight:800;letter-spacing:.04em}
+.join-banner{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:16px;
+  background:linear-gradient(135deg,#FBF7EC 0%,#F2F7F3 100%);border:1px solid rgba(184,149,90,.3);box-shadow:var(--shadow-sm)}
+.jb-head{display:flex;align-items:center;gap:10px;min-width:0}
+.jb-ic{width:34px;height:34px;flex:none;border-radius:11px;background:var(--forest);color:var(--gold-2);display:grid;place-items:center}
+.jb-ic svg{width:18px;height:18px}
+.jb-title{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.015em;line-height:1.35;white-space:nowrap}
+.jb-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:1px;word-break:keep-all}
+.jb-sub b{color:var(--ink);font-weight:800;letter-spacing:.03em}
+.jb-steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.jb-steps li{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#33403B;white-space:nowrap}
+.jb-steps li i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--emerald);color:#fff;font-size:10.5px;font-weight:800;display:inline-grid;place-items:center}
+.jb-steps li + li::before{content:"›";color:var(--gold-dark);font-weight:800;margin-right:2px}
+.jb-act{margin-left:auto;display:flex;align-items:center;gap:7px}
+.jb-ref{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.jb-ref strong{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--ink);background:#fff;border:1px solid rgba(184,149,90,.35);border-radius:8px;padding:2px 8px;user-select:text;-webkit-user-select:text}
+.jb-more{height:34px;padding:0 15px;border-radius:999px;border:0;background:var(--forest);color:var(--ivory);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
+.jb-more:hover{background:var(--forest-2)}
+.jb-go{height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(29,106,91,.32);background:#fff;color:var(--emerald);font-size:12.5px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.jb-go:hover{background:var(--emerald-soft);border-color:var(--emerald)}
+.jb-go svg{width:13px;height:13px}
+
+/* 회원가입 안내 모달 */
+.modal-guide{z-index:90}
+.sheet-guide{position:relative;z-index:1;width:min(560px,100%);max-height:min(92vh,860px);background:#fff;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:var(--shadow-lg);transform:translateY(14px) scale(.985);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.modal.open .sheet-guide{transform:none}
+.guide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 14px;border-bottom:1px solid var(--line-2)}
+.guide-head h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.025em}
+.guide-head p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.guide-body{padding:18px 24px 6px;overflow-y:auto;flex:1}
+.g-steps{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.g-step{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--ivory);border:1px solid var(--line-2)}
+.g-step .g-num{width:28px;height:28px;flex:none;border-radius:50%;background:var(--forest);color:var(--gold-2);font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:0;line-height:1}
+.g-step b{display:block;font-size:14px;font-weight:800;letter-spacing:-.015em;line-height:1.4}
+.g-step span{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px;word-break:keep-all}
+.g-step span strong{color:var(--ink);font-weight:800;letter-spacing:.03em}
+.g-ref{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:11px 14px;border-radius:14px;background:linear-gradient(180deg,#FBF9F4,#F7F4EC);border:1px solid rgba(184,149,90,.32)}
+.g-ref .mini-label{margin-bottom:1px}
+.g-ref strong{font-size:20px;font-weight:800;letter-spacing:.06em;color:var(--ink);line-height:1.3;user-select:text;-webkit-user-select:text}
+.g-ref .mini-copy{flex:none;height:32px;padding:0 14px;font-size:12.5px}
+.g-tip{margin:0 0 4px;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+.g-tip b{color:var(--ink);font-weight:800;letter-spacing:.03em}
+.guide-foot{padding:12px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:#fff}
+.guide-foot .btn{width:100%;height:52px;font-size:14.5px;text-decoration:none}
+
+/* ============ 우측 하단 카톡 문의 ============ */
+.foot{padding-bottom:92px}
+.kakao-fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:110;transition:opacity .2s,visibility .2s}
+.kfab-btn{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 20px 0 11px;border-radius:999px;border:0;cursor:pointer;
+  background:#FEE500;color:#3C1E1E;font-size:14px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 14px 34px rgba(8,20,18,.28),0 2px 0 rgba(60,30,30,.06);transition:transform .15s,filter .2s,background .2s,color .2s}
+.kfab-btn:hover{filter:brightness(1.03);transform:translateY(-2px)}
+.kfab-btn:active{transform:translateY(0)}
+.kfab-ic{width:34px;height:34px;flex:none;border-radius:50%;background:#3C1E1E;color:#FEE500;display:grid;place-items:center;transition:background .2s,color .2s}
+.kfab-ic svg{width:19px;height:19px;display:block}
+.kfab-btn[aria-expanded="true"]{background:#3C1E1E;color:#FEE500}
+.kfab-btn[aria-expanded="true"] .kfab-ic{background:#FEE500;color:#3C1E1E}
+.kakao-panel{position:fixed;right:20px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:115;width:min(336px,calc(100vw - 32px));
+  background:#fff;border-radius:20px;border:1px solid var(--line-2);box-shadow:0 28px 70px rgba(8,20,18,.3);
+  padding:18px 18px 16px;opacity:0;visibility:hidden;transform:translateY(10px) scale(.98);transform-origin:100% 100%;
+  transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow-y:auto}
+.kakao-panel.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.kp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.kp-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.kp-eyebrow{display:block;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:#8A6A00;margin-bottom:2px}
+.kp-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:.2s}
+.kp-close:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+.kp-close svg{width:14px;height:14px}
+.kp-lead{margin:0 0 12px;font-size:13px;line-height:1.6;color:#33403B;word-break:keep-all}
+.kp-ready{margin:0 0 12px;padding:11px 13px;border-radius:13px;background:linear-gradient(180deg,#FFFBE0,#FEF7C4);border:1px solid rgba(60,30,30,.12)}
+.kp-ready b{display:block;font-size:13px;font-weight:800;color:#3C1E1E;margin-bottom:2px}
+.kp-ready span{display:block;font-size:11.5px;line-height:1.55;color:#6A4B2A;word-break:keep-all}
+.kp-open{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:14px;background:#FEE500;color:#3C1E1E;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:12px;box-shadow:0 10px 22px rgba(254,229,0,.35)}
+.kp-open:hover{filter:brightness(1.03)}
+.kp-open svg{width:17px;height:17px}
+.kp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;background:var(--ivory);border:1px solid var(--line-2);margin-bottom:8px}
+.kp-row > div{min-width:0}
+.kp-row span{font-size:11px;color:var(--muted);display:block;line-height:1.3}
+.kp-row strong{font-size:12.5px;font-weight:800;color:var(--ink);display:block;line-height:1.4;word-break:keep-all;user-select:text;-webkit-user-select:text}
+.kp-row .mini-copy{flex:none;height:30px;padding:0 12px;font-size:12px}
+.kakao-panel .btn{height:46px;font-size:13.5px;border-radius:13px;width:100%}
+body.overlay-open .kakao-fab,body.overlay-open .kakao-panel{opacity:0;visibility:hidden;pointer-events:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 980px){
+  .hero-meta{gap:8px}
+  .hstat{padding:10px 12px;min-width:84px}
+  .hstat b{font-size:16px}
+  .perk{padding:4px 10px;gap:9px}
+  .perk b{font-size:12.5px}
+  .perk span{font-size:10.5px;white-space:normal}
+}
+@media (max-width: 860px){
+  .perks-in{grid-template-columns:repeat(2,1fr);row-gap:10px;padding:10px 4px}
+  .perk + .perk{border-left:0}
+  .perk{padding:4px 10px}
+  .perk-ic{width:32px;height:32px;border-radius:9px}
+  .perk-ic svg{width:16px;height:16px}
+}
+@media (max-width: 760px){
+  .hdr-in{height:60px;padding:0 16px;gap:8px}
+  .brand-mark{width:32px;height:32px}
+  .brand-name{font-size:14.5px}
+  .brand-sub{display:none}
+  .hdr-btn{height:36px;padding:0 12px;font-size:12.5px;gap:5px}
+  .hdr-btn svg{width:15px;height:15px}
+  .hdr-link .pl-full{display:none}
+  .hdr-link .pl-short{display:inline}
+  .foot-info{text-align:left}
+  .foot-bank{justify-content:flex-start}
+  .hero-in{flex-direction:column;align-items:stretch;gap:18px;padding:26px 16px 42px}
+  .hero-eyebrow{font-size:9.5px;letter-spacing:.2em;margin-bottom:9px}
+  .hero h1{font-size:25px;line-height:1.32}
+  .br-m{display:inline}
+  .hero-sub{font-size:13px;margin-top:9px}
+  .hero-meta{width:100%;gap:8px}
+  .hstat{flex:1;min-width:0;padding:9px 10px;border-radius:12px}
+  .hstat b{font-size:14.5px;letter-spacing:-.02em}
+  .hstat span{font-size:10px;margin-top:2px;letter-spacing:-.02em}
+  .perks{margin-top:-22px;padding:0 16px}
+  .catalog{padding:26px 16px 50px}
+  .cat-top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:14px}
+  .cat-title{font-size:20px}
+  .search{flex:none;width:100%}
+  .search input{height:42px;font-size:13.5px}
+  .tabs{gap:6px;margin-bottom:8px;padding-bottom:8px}
+  .tab{height:35px;padding:0 14px;font-size:12.5px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{border-radius:16px}
+  .card:hover{transform:none}
+  .badge{top:8px;left:8px;padding:4px 8px;font-size:9.5px;letter-spacing:.02em}
+  .card-body{padding:11px 11px 12px}
+  .card-cat{font-size:9.5px;letter-spacing:.05em;margin-bottom:4px}
+  .card-name{font-size:13.5px;line-height:1.38}
+  .card-spec{font-size:11px;margin-top:3px;line-height:1.4}
+  .card-price{margin-top:9px;gap:4px}
+  .price-now{font-size:15.5px}
+  .price-now small{font-size:11px}
+  .price-old{font-size:10.5px}
+  .price-off{font-size:10.5px}
+  .card-foot{padding-top:9px}
+  .card-more{display:none}
+  .quick-add{flex:1;height:32px;padding:0 8px;font-size:11.5px}
+  .disclaimer{font-size:11.5px;padding:12px 13px;margin-top:22px}
+  .foot{padding:30px 16px 26px}
+  .foot-info{text-align:left}
+  .modal{align-items:flex-end;padding:0}
+  .sheet{display:block;width:100%;max-height:92vh;border-radius:24px 24px 0 0;overflow-y:auto}
+  .sheet-art{padding:16px 16px 0;background:#F2F4F0}
+  .sheet-art-inner{border-radius:16px;box-shadow:0 10px 26px rgba(16,35,32,.10)}
+  .sheet-info{padding:18px 18px calc(24px + env(safe-area-inset-bottom));max-height:none;overflow:visible}
+  .sheet-close{top:12px;right:12px;width:34px;height:34px}
+  .sheet-title{font-size:21px}
+  .sheet-spec{font-size:12.5px}
+  .sheet-desc{margin-top:14px;padding:11px 13px}
+  .sheet-desc p{font-size:12.5px}
+  .price-box{margin-top:14px;padding:13px 14px}
+  .pb-main .val{font-size:24px}
+  .sheet-total b{font-size:17px}
+  .sheet-add{height:50px}
+  .sheet-order{width:100%;max-height:94vh;border-radius:24px 24px 0 0}
+  .order-head{padding:18px 18px 12px}
+  .order-head h3{font-size:19px}
+  .order-body{padding:14px 18px 6px}
+  .order-foot{padding:10px 18px calc(14px + env(safe-area-inset-bottom))}
+  .order-foot .btn{height:50px}
+  .cart-head{padding:18px 18px 14px}
+  .cart-body{padding:2px 18px 8px}
+  .cart-sum{padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+  .toast{bottom:20px;font-size:12.5px}
+  .hero-btn{height:42px;padding:0 16px;font-size:13px}
+  .join-banner{padding:12px 13px;border-radius:14px;gap:9px 10px}
+  .jb-head{flex:1 1 100%}
+  .jb-steps{flex:1 1 100%}
+  .jb-act{flex:1 1 100%;margin-left:0}
+  .jb-more,.jb-go{flex:1;height:36px;justify-content:center}
+  .guide-head{padding:18px 18px 12px}
+  .guide-head h3{font-size:19px}
+  .guide-body{padding:14px 18px 4px}
+  .guide-foot{padding:10px 18px calc(14px + env(safe-area-inset-bottom))}
+  .guide-foot .btn{height:50px;font-size:13.5px}
+  .modal-guide{align-items:flex-end;padding:0}
+  .sheet-guide{width:100%;max-height:92vh;border-radius:24px 24px 0 0}
+  .kakao-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+  .kfab-btn{height:48px;padding:0 15px 0 8px;gap:6px;font-size:12.5px}
+  .kfab-ic{width:32px;height:32px}
+  .kfab-ic svg{width:17px;height:17px}
+  .kakao-panel{right:12px;left:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom));padding:16px 15px 14px}
+  .catalog{padding-bottom:96px}
+  .foot{padding-bottom:calc(30px + 64px + env(safe-area-inset-bottom))}
+}
+@media (max-width: 560px){
+  .hdr-btn.cart-link .btn-label{display:none}
+  .hdr-btn.cart-link{padding:0 10px}
+}
+@media (max-width: 480px){
+  .hdr-in{gap:6px}
+  .hdr-btn.lock span{display:none}
+  .hdr-btn.lock{padding:0 10px}
+  .brand-name{font-size:13.5px}
+}
+@media (max-width: 420px){
+  .gate-card{padding:32px 22px 24px;border-radius:24px}
+  .gate-title{font-size:25px}
+  .gate-btn{padding:0 16px;font-size:14px}
+  #inviteInput{padding:0 13px}
+  .perk span{font-size:10px}
+  .perk b{font-size:12px}
+  .bank-box{flex-direction:row;align-items:center}
+  .bank-box strong{font-size:12.5px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 초대코드 잠금 화면 ================= -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.045)" stroke="#B8955A" stroke-width="1.2"/>
+        <circle cx="32" cy="32" r="23.5" fill="none" stroke="#B8955A" stroke-opacity=".35" stroke-width="1"/>
+        <path d="M32 46c-8.4-6.6-8.4-17.6 0-26 8.4 8.4 8.4 19.4 0 26z" fill="#D9BE8A"/>
+        <path d="M32 44V28.5" stroke="#102320" stroke-width="1.3"/>
+        <path d="M32 35.5l5.2-4.2M32 39l-5.2-4.2" stroke="#102320" stroke-width="1" opacity=".72"/>
+      </svg>
+    </div>
+    <div class="gate-eyebrow">DR.SOD · PRIVATE MEMBERS MALL</div>
+    <h1 class="gate-title" id="gateTitle" data-cfg="mallName">닥터SOD 멤버스 몰</h1>
+    <p class="gate-desc">초대받은 회원만 입장할 수 있는 프라이빗 스토어입니다.<br>초대코드를 입력하시면 회원 전용가가 열립니다.</p>
+    <form id="gateForm" class="gate-form" novalidate autocomplete="off">
+      <div class="gate-field" id="gateField">
+        <label for="inviteInput">초대코드</label>
+        <div class="code-wrap">
+          <input id="inviteInput" name="invite" type="text" placeholder="초대코드를 입력해 주세요" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="gateErr">
+          <button type="submit" class="gate-btn" id="inviteBtn">입장하기</button>
+        </div>
+        <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="gate-hint" id="gateHint">체험 초대코드: <strong id="hintCode">SOD2027</strong></div>
+    <p class="gate-foot">회원 전용 폐쇄몰 · 검색엔진에 노출되지 않습니다<br>입장 정보는 이 브라우저 탭을 닫으면 자동으로 잠깁니다.</p>
+  </div>
+</div>
+
+<!-- ================= 몰 본문 ================= -->
+<div id="app" class="app" hidden>
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#102320"/>
+          <circle cx="20" cy="20" r="15.2" fill="none" stroke="#B8955A" stroke-width="1"/>
+          <path d="M20 28c-5-4-5-10.5 0-15.5 5 5 5 11.5 0 15.5z" fill="#D9BE8A"/>
+          <path d="M20 27v-9.5" stroke="#102320" stroke-width=".9"/>
+        </svg>
+        <div>
+          <div class="brand-name" data-cfg="mallName">닥터SOD 멤버스 몰</div>
+          <div class="brand-sub">DR.SOD MEMBERS</div>
+        </div>
+      </div>
+      <div class="hdr-spacer"></div>
+      <a class="hdr-btn hdr-link" id="hdrPartnerLink" data-partner-link href="https://resod.co.kr/index.php?uid=sod9454" target="_blank" rel="noopener noreferrer" aria-label="공식몰에서 직접 구매하기 (새 창)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+        <span class="pl-full">공식몰에서 직접 구매하기</span><span class="pl-short">공식몰</span>
+      </a>
+      <button class="hdr-btn cart-link" id="cartBtn" type="button" aria-label="장바구니 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="btn-label">장바구니</span>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+      <button class="hdr-btn lock" id="lockBtn" type="button" aria-label="다시 잠그기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span>잠금</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">MEMBERS ONLY · PRIVATE SELECTION</span>
+          <h1>회원만을 위한 <em>닥터SOD</em><br class="br-m"> 프라이빗 셀렉션</h1>
+          <p class="hero-sub" id="heroSub">초대코드로 입장한 회원님께만 공개되는 프라이빗 스토어입니다. 리쏘드(Re'SOD) 공식 라인업을 회원 전용가로 만나보세요.</p>
+          <div class="hero-cta">
+            <a class="hero-btn hero-btn-gold" data-partner-link href="https://resod.co.kr/index.php?uid=sod9454" target="_blank" rel="noopener noreferrer">공식몰에서 직접 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></a>
+            <span class="hero-ref">회원가입 추천인 <strong data-cfg="referrerId">sod9454</strong> 자동 연결</span>
+          </div>
+        </div>
+        <div class="hero-meta" aria-label="몰 요약 정보">
+          <div class="hstat"><b id="statCount">8종</b><span>공식 라인업</span></div>
+          <div class="hstat"><b id="statDiscount">최대 31%</b><span>회원 전용 혜택</span></div>
+          <div class="hstat"><b id="statFree">10만원+</b><span>무료 배송</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks" aria-label="멤버스 혜택">
+      <div class="perks-in">
+        <div class="perk">
+          <span class="perk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span>
+          <div><b>정품 보장</b><span>리쏘드 공식 라인업</span></div>
+        </div>
+        <div class="perk">
+          <span class="perk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div><b>회원 전용가</b><span id="perkDiscountSub">최대 31% 회원 할인</span></div>
+        </div>
+        <div class="perk">
+          <span class="perk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
+          <div><b>무료 배송</b><span id="perkFreeSub">10만원 이상 구매 시</span></div>
+        </div>
+        <div class="perk">
+          <span class="perk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8.5 10.5h7M8.5 13h4"/></svg></span>
+          <div><b>1:1 주문 안내</b><span>카톡·문자 주문서</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="cat-top">
+        <div>
+          <span class="cat-eyebrow">MEMBER CATALOG</span>
+          <h2 class="cat-title">회원 전용 셀렉션 <span class="cat-count" id="resultCount">8개 상품</span></h2>
+        </div>
+        <label class="search" for="searchInput">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="searchInput" type="search" placeholder="상품명·카테고리 검색" autocomplete="off" aria-label="상품 검색">
+        </label>
+      </div>
+      <aside class="join-banner" id="joinBanner" aria-label="공식몰 회원가입 3단계 안내">
+        <div class="jb-head">
+          <span class="jb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span>
+          <div>
+            <span class="jb-title">공식몰 회원가입 3단계 안내</span>
+            <span class="jb-sub">추천링크로 입장하면 추천인 <b data-cfg="referrerId">sod9454</b>가 자동 연결됩니다.</span>
+          </div>
+        </div>
+        <ol class="jb-steps">
+          <li><i>1</i>추천링크 입장</li>
+          <li><i>2</i>회원가입</li>
+          <li><i>3</i>회원 전용가 구매</li>
+        </ol>
+        <div class="jb-act">
+          <span class="jb-ref">추천인 <strong class="selectable" data-cfg="referrerId">sod9454</strong></span>
+          <button type="button" class="mini-copy" data-copy-referrer="1" aria-label="추천인 ID 복사">복사</button>
+          <button type="button" class="jb-more" data-open-guide="1">3단계 안내 보기</button>
+        </div>
+      </aside>
+      <div class="tabs" id="tabs" role="tablist" aria-label="카테고리 필터"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState" hidden><b>검색 결과가 없습니다</b><span>다른 검색어 또는 카테고리를 선택해 보세요.</span></div>
+      <p class="disclaimer"><b>안내</b>표시된 소비자가·회원가는 리쏘드(resod.co.kr) 공식 페이지 기준 참고 정보이며, 실제 판매 조건 및 대량 구매 할인은 운영자 안내를 따릅니다.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#16302B"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#B8955A" stroke-width="1"/><path d="M20 28c-5-4-5-10.5 0-15.5 5 5 5 11.5 0 15.5z" fill="#D9BE8A"/><path d="M20 27v-9.5" stroke="#102320" stroke-width=".9"/></svg>
+        <span data-cfg="mallName">닥터SOD 멤버스 몰</span>
+      </div>
+      <div class="foot-info">
+        <div data-cfg="contactLabel">주문·문의: 운영자 카카오톡 / 문자</div>
+        <div class="foot-bank"><b>입금 계좌</b><span data-cfg="bankInfo">농협 352-2397-4314-03 (예금주: 심주은)</span><button type="button" class="mini-copy" data-copy-bank="1" aria-label="입금 계좌 복사">계좌 복사</button></div>
+        <div><a class="foot-link" id="footPartnerLink" data-partner-link href="https://resod.co.kr/index.php?uid=sod9454" target="_blank" rel="noopener noreferrer">공식몰에서 직접 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></a></div>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>본 페이지는 회원 전용 폐쇄몰(noindex, nofollow)로 검색엔진에 노출되지 않습니다.</span>
+      <span>© 2026 Dr.SOD Members Mall</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= 장바구니 ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cartDrawer" aria-hidden="true" aria-label="장바구니">
+  <div class="cart-head">
+    <h3>장바구니 <span class="cart-count" id="cartCount">총 0개</span></h3>
+    <button class="icon-btn" id="cartClose" type="button" aria-label="장바구니 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-sum" id="cartSummary">
+    <div class="free-bar">
+      <p id="freeText">무료배송까지 <b>0원</b> 남았어요</p>
+      <div class="free-track"><div class="free-fill" id="freeFill"></div></div>
+    </div>
+    <div class="srow"><span>상품 합계 (소비자가)</span><span id="sumRegular">0원</span></div>
+    <div class="srow"><span>회원 할인 절약</span><span class="save" id="sumSaving">-0원</span></div>
+    <div class="srow"><span>배송비 <em class="ship-note" id="shipNote"></em></span><span id="sumShipping">0원</span></div>
+    <div class="srow total"><span>총 결제금액</span><b id="sumTotal">0원</b></div>
+    <button class="btn btn-emerald btn-block" id="checkoutBtn" type="button">주문서 작성하기</button>
+    <p class="cart-contact" data-cfg="contactLabel">주문·문의: 운영자 카카오톡 / 문자</p>
+  </div>
+</aside>
+
+<!-- ================= 상품 상세 모달 ================= -->
+<div class="modal" id="detailModal" aria-hidden="true">
+  <div class="modal-bg" data-close="detail"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <button class="sheet-close" id="detailClose" type="button" aria-label="상세 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="sheet-art"><div class="sheet-art-inner" id="dArt"></div></div>
+    <div class="sheet-info">
+      <div class="sheet-cat"><span id="dCat">건강기능식품</span><span class="badge" id="dBadge">베스트</span></div>
+      <h3 class="sheet-title" id="dTitle">상품명</h3>
+      <p class="sheet-spec" id="dSpec">규격</p>
+      <div class="sheet-desc"><span class="mini-label">구성</span><p id="dDesc"></p></div>
+      <div class="price-box">
+        <div class="pb-row"><span>소비자가</span><s id="dRegular">0원</s></div>
+        <div class="pb-row"><span>회원 할인</span><strong class="save-txt" id="dSave">-0원</strong></div>
+        <div class="pb-main"><span class="lb">회원가</span><span class="val" id="dMember">0원</span></div>
+      </div>
+      <div class="qty-row">
+        <div>
+          <span class="qty-label">수량</span>
+          <div class="stepper" role="group" aria-label="수량 선택">
+            <button type="button" id="dMinus" aria-label="수량 감소">−</button>
+            <span class="qty-val" id="dQty">1</span>
+            <button type="button" id="dPlus" aria-label="수량 증가">+</button>
+          </div>
+        </div>
+        <div class="sheet-total">합계<b id="dTotal">0원</b></div>
+      </div>
+      <button class="btn btn-emerald btn-block sheet-add" id="dAdd" type="button">장바구니 담기</button>
+      <a class="btn btn-ghost btn-block partner-btn" id="detailPartnerLink" data-partner-link href="https://resod.co.kr/index.php?uid=sod9454" target="_blank" rel="noopener noreferrer">공식몰에서 직접 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></a>
+      <p class="sheet-note"><span>•</span><span>입금 계좌: <span data-cfg="bankInfo">농협 352-2397-4314-03 (예금주: 심주은)</span></span></p>
+      <p class="sheet-note"><span>•</span><span data-cfg="contactLabel">주문·문의: 운영자 카카오톡 / 문자</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 주문서 작성 모달 ================= -->
+<div class="modal modal-order" id="orderModal" aria-hidden="true">
+  <div class="modal-bg" data-close="order"></div>
+  <div class="sheet-order" role="dialog" aria-modal="true" aria-labelledby="oTitle">
+    <div class="order-head">
+      <div>
+        <span class="cat-eyebrow">ORDER FORM</span>
+        <h3 id="oTitle">주문서 작성</h3>
+        <p>주문 내용을 확인하고 주문자 정보를 입력해 주세요.</p>
+      </div>
+      <button class="icon-btn" id="orderClose" type="button" aria-label="주문서 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="order-body" id="orderBody">
+      <div class="osum" id="orderSummary"></div>
+      <div class="bank-box">
+        <div><span class="mini-label">입금 계좌</span><strong id="orderBank" data-cfg="bankInfo">농협 352-2397-4314-03 (예금주: 심주은)</strong></div>
+        <button type="button" class="mini-copy" data-copy-bank="1" aria-label="입금 계좌 복사">계좌 복사</button>
+      </div>
+      <form id="orderForm" novalidate autocomplete="on">
+        <div class="field" id="fName">
+          <label for="oName">성함 <span class="req">*</span></label>
+          <input id="oName" type="text" placeholder="주문자 성함" autocomplete="name" maxlength="40">
+        </div>
+        <div class="field" id="fPhone">
+          <label for="oPhone">연락처 <span class="req">*</span></label>
+          <input id="oPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="20">
+        </div>
+        <div class="field" id="fAddr">
+          <label for="oAddr">주소 <span class="req">*</span></label>
+          <input id="oAddr" type="text" placeholder="배송받을 주소" autocomplete="street-address" maxlength="120">
+        </div>
+        <div class="field" id="fMemo">
+          <label for="oMemo">요청사항</label>
+          <textarea id="oMemo" placeholder="배송 요청, 대량 구매 문의 등 (선택)" maxlength="300"></textarea>
+        </div>
+      </form>
+      <p class="form-err" id="oErr" role="alert" aria-live="polite"></p>
+      <div class="gen-box" id="genBox" hidden>
+        <label for="orderText">카톡·문자 전송용 주문서</label>
+        <textarea id="orderText" readonly rows="12" aria-label="생성된 주문서 텍스트"></textarea>
+        <div class="gen-actions">
+          <button class="btn btn-emerald" id="copyBtn" type="button">클립보드에 복사</button>
+        </div>
+        <p class="copy-note" id="copyNote">복사한 주문서를 운영자 카카오톡 또는 문자로 보내 주시면 입금 계좌를 안내드립니다.</p>
+      </div>
+      <p class="order-note" id="orderNote">• 입금 계좌는 주문서에도 함께 포함되어 전달됩니다.</p>
+    </div>
+    <div class="order-foot">
+      <button class="btn btn-gold btn-block" id="genOrderBtn" type="button">주문서 텍스트 생성</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 공식몰 회원가입 3단계 안내 모달 ================= -->
+<div class="modal modal-guide" id="guideModal" aria-hidden="true">
+  <div class="modal-bg" data-close="guide"></div>
+  <div class="sheet-guide" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+    <div class="guide-head">
+      <div>
+        <span class="cat-eyebrow">OFFICIAL MALL GUIDE</span>
+        <h3 id="gTitle">공식몰 회원가입 3단계 안내</h3>
+        <p>리쏘드 공식몰에서 회원 전용가로 구매하시려면 아래 순서대로 진행해 주세요.</p>
+      </div>
+      <button class="icon-btn" id="guideClose" type="button" aria-label="회원가입 안내 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="guide-body">
+      <ol class="g-steps">
+        <li class="g-step">
+          <span class="g-num">1</span>
+          <div><b>추천링크로 공식몰 입장</b><span>아래 버튼을 누르면 추천인 <strong class="selectable" data-cfg="referrerId">sod9454</strong>가 자동 연결된 공식몰 페이지가 새 창에서 열립니다.</span></div>
+        </li>
+        <li class="g-step">
+          <span class="g-num">2</span>
+          <div><b>회원가입 진행</b><span>가입 화면에서 추천인 ID <strong class="selectable" data-cfg="referrerId">sod9454</strong>가 입력되어 있는지 확인해 주세요.</span></div>
+        </li>
+        <li class="g-step">
+          <span class="g-num">3</span>
+          <div><b>회원 전용가로 바로 구매</b><span>회원가입 후 회원 전용가로 결제해 주세요. 카드·계좌 결제와 배송 조회는 공식몰에서 진행됩니다.</span></div>
+        </li>
+      </ol>
+      <div class="g-ref">
+        <div><span class="mini-label">추천인 ID</span><strong class="selectable" id="guideRefId" data-cfg="referrerId">sod9454</strong></div>
+        <button type="button" class="mini-copy" data-copy-referrer="1" aria-label="추천인 ID 복사">복사</button>
+      </div>
+      <p class="g-tip">• 공식몰은 새 창에서 열립니다. 추천인 ID를 직접 입력해야 할 경우 <b data-cfg="referrerId">sod9454</b>를 입력해 주세요.</p>
+    </div>
+    <div class="guide-foot">
+      <a class="btn btn-gold btn-block" id="guidePartnerLink" data-partner-link href="https://resod.co.kr/index.php?uid=sod9454" target="_blank" rel="noopener noreferrer">추천링크로 공식몰 가입·구매하러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 우측 하단 카톡 문의 ================= -->
+<div class="kakao-fab" id="kakaoFab">
+  <button class="kfab-btn" id="kakaoFabBtn" type="button" aria-expanded="false" aria-controls="kakaoPanel" aria-label="카톡 문의 열기">
+    <span class="kfab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6C6.7 3.6 2.4 6.9 2.4 11c0 2.6 1.8 4.9 4.5 6.2l-1 3.5c-.1.4.4.8.8.5l4-2.6c.4.1.9.1 1.3.1 5.3 0 9.6-3.3 9.6-7.6S17.3 3.6 12 3.6z"/></svg></span>
+    <span class="kfab-label">카톡 문의</span>
+  </button>
+</div>
+<section class="kakao-panel" id="kakaoPanel" role="dialog" aria-labelledby="kakaoPanelTitle" aria-hidden="true">
+  <div class="kp-head">
+    <div><span class="kp-eyebrow">KAKAO TALK</span><h3 id="kakaoPanelTitle">카톡 문의</h3></div>
+    <button type="button" class="kp-close" id="kakaoClose" aria-label="카톡 문의 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="kp-lead">제품 선택·회원가입·대량 구매 궁금한 점 편하게 물어보세요.</p>
+  <a class="kp-open" id="kakaoOpenLink" href="https://invite.kakao.com/tc/U7Xp2aCopy" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 열기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></a>
+  <div class="kp-ready" id="kakaoReady" hidden>
+    <b>오픈채팅 연결 준비 중</b>
+    <span id="kakaoContactNote" data-cfg="contactNote">카카오톡 오픈채팅 주소 등록 전입니다. 운영자께 링크를 요청해 주세요.</span>
+  </div>
+  <div class="kp-row"><div><span>추천인 ID</span><strong class="selectable" data-cfg="referrerId">sod9454</strong></div><button type="button" class="mini-copy" data-copy-referrer="1" aria-label="추천인 ID 복사">복사</button></div>
+  <div class="kp-row"><div><span>입금 계좌</span><strong data-cfg="bankInfo">농협 352-2397-4314-03 (예금주: 심주은)</strong></div><button type="button" class="mini-copy" data-copy-bank="1">복사</button></div>
+  <button type="button" class="btn btn-emerald" id="kakaoCartBtn">주문서 작성(장바구니)</button>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   상품 데이터 · 인라인 SVG 일러스트 · 화면 로직
+   (몰 설정은 상단 MALL_CONFIG 객체에서 바꿉니다)
+   ============================================================ */
+
+/* ---------- 실제 확인된 리쏘드(Re'SOD) 닥터SOD 8종 상품 데이터 ---------- */
+const PRODUCTS = [
+  { id:"immune",   name:"Dr.SOD 이뮨플러스",           cat:"건강기능식품", spec:"56정 (하루 2알 × 28일)",            regular:125000, member:99000,  tag:"베스트", art:"immune",    desc:"닥터SOD 이뮨플러스 56정 · 하루 2알 기준 28일분 구성" },
+  { id:"power",    name:"Dr.SOD 울트라파워",           cat:"건강기능식품", spec:"60정 (하루 1알 × 60일)",            regular:125000, member:99000,  tag:"베스트", art:"power",     desc:"닥터SOD 울트라파워 60정 · 하루 1알 기준 60일분 구성" },
+  { id:"slim",     name:"Dr.SOD 슈퍼슬림다이어트",      cat:"건강기능식품", spec:"60정 (하루 2알 × 30일)",            regular:135000, member:109000, tag:"NEW",    art:"slim",      desc:"닥터SOD 슈퍼슬림다이어트 60정 · 하루 2알 기준 30일분 구성" },
+  { id:"set",      name:"Dr.SOD 혈당케어 관리세트",     cat:"세트 구성",    spec:"플러스 60정 + 알파스틱 30포",       regular:270000, member:218000, tag:"세트",   art:"set",       desc:"닥터SOD 플러스 60정 + 알파스틱 30포 · 세트 구성" },
+  { id:"shampoo",  name:"SOD 미라클샴푸 (나와모)",      cat:"탈모·헤어",    spec:"탈모 증상 완화 기능성",              regular:75000,  member:57000,  tag:"NEW",    art:"shampoo",   desc:"미라클샴푸 (나와모) · 탈모 증상 완화 기능성 샴푸" },
+  { id:"booster",  name:"SOD 울트라부스터",            cat:"탈모·헤어",    spec:"100ml · 탈모 증상 완화 기능성",      regular:86000,  member:66000,  tag:"인기",   art:"booster",   desc:"울트라부스터 100ml · 탈모 증상 완화 기능성" },
+  { id:"treatment",name:"SOD 퍼펙트 트리트먼트 (나와모)", cat:"탈모·헤어",   spec:"손상모 집중 영양 케어",              regular:65000,  member:48400,  tag:"인기",   art:"treatment", desc:"퍼펙트 트리트먼트 (나와모) · 손상모 집중 영양 케어" },
+  { id:"suncream", name:"SOD 핑크 톤업 썬크림",         cat:"스킨·뷰티",    spec:"50ml · SPF50+ PA++++",              regular:55000,  member:38000,  tag:"인기",   art:"suncream",  desc:"핑크 톤업 썬크림 50ml · SPF50+ PA++++" }
+];
+const CATEGORIES = ["전체", "건강기능식품", "세트 구성", "탈모·헤어", "스킨·뷰티"];
+const SESSION_KEY = "drsod_unlocked";
+const CART_KEY = "drsod_cart_v1";
+
+/* ============================================================
+   자체 제작 인라인 SVG 패키지 일러스트 (외부 이미지 없음)
+   ============================================================ */
+const GOLD = "#B8955A";
+function svgOpen(id, c1, c2){
+  return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">'
+    + '<defs>'
+    + '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>'
+    + '<linearGradient id="' + id + '-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4CFA3"/><stop offset=".55" stop-color="#B8955A"/><stop offset="1" stop-color="#96773F"/></linearGradient>'
+    + '</defs>'
+    + '<rect width="400" height="300" fill="url(#' + id + '-bg)"/>'
+    + '<circle cx="322" cy="62" r="78" fill="#ffffff" opacity=".32"/>'
+    + '<circle cx="322" cy="62" r="52" fill="none" stroke="' + GOLD + '" stroke-opacity=".30" stroke-width="1.2"/>'
+    + '<circle cx="72" cy="238" r="44" fill="none" stroke="#1D6A5B" stroke-opacity=".15" stroke-width="1.2"/>'
+    + '<path d="M30 268 C58 246 88 246 112 268" fill="none" stroke="#1D6A5B" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round"/>'
+    + '<path d="M286 262 C304 248 326 248 344 262" fill="none" stroke="' + GOLD + '" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round"/>';
+}
+function ground(cx, rx){
+  cx = cx || 200; rx = rx || 92;
+  return '<ellipse cx="' + cx + '" cy="256" rx="' + rx + '" ry="9" fill="#102320" opacity=".11"/>';
+}
+const F = 'font-family="Pretendard, \'Noto Sans KR\', sans-serif"';
+
+const ART = {};
+
+ART.immune = function(){
+  return svgOpen('im', '#E4EFEA', '#F8F4E9') + ground()
+    + '<rect x="153" y="95" width="94" height="152" rx="20" fill="#1D6A5B"/>'
+    + '<rect x="153" y="95" width="94" height="152" rx="20" fill="none" stroke="#155044" stroke-width="1.5" opacity=".5"/>'
+    + '<rect x="164" y="108" width="12" height="124" rx="6" fill="#ffffff" opacity=".14"/>'
+    + '<rect x="176" y="78" width="48" height="24" rx="6" fill="#164F44"/>'
+    + '<rect x="169" y="46" width="62" height="38" rx="9" fill="url(#im-gold)"/>'
+    + '<g stroke="#8C6D38" stroke-opacity=".4" stroke-width="1"><path d="M181 51v28M193 51v28M205 51v28M217 51v28"/></g>'
+    + '<rect x="165" y="130" width="70" height="86" rx="9" fill="#FAF8F2"/>'
+    + '<text x="200" y="154" text-anchor="middle" ' + F + ' font-size="13" font-weight="800" fill="#102320" letter-spacing="0.5">Dr.SOD</text>'
+    + '<rect x="187" y="161" width="26" height="2" rx="1" fill="#B8955A"/>'
+    + '<text x="200" y="179" text-anchor="middle" ' + F + ' font-size="8.5" font-weight="700" fill="#1D6A5B" letter-spacing="1.6">IMMUNE+</text>'
+    + '<path d="M200 205 c-7 -5 -7 -13 0 -18 c7 5 7 13 0 18 z" fill="#1D6A5B"/>'
+    + '<path d="M200 203 v-13" stroke="#FAF8F2" stroke-width="1" opacity=".7"/>'
+    + '</svg>';
+};
+
+ART.power = function(){
+  return svgOpen('pw', '#E3E9E6', '#F5F0E4') + ground()
+    + '<rect x="155" y="94" width="90" height="154" rx="16" fill="#16302B"/>'
+    + '<rect x="164" y="104" width="11" height="130" rx="5" fill="#ffffff" opacity=".10"/>'
+    + '<rect x="178" y="82" width="44" height="16" rx="4" fill="#0E211E"/>'
+    + '<rect x="168" y="46" width="64" height="40" rx="8" fill="url(#pw-gold)"/>'
+    + '<g stroke="#8C6D38" stroke-opacity=".4" stroke-width="1"><path d="M180 51v30M192 51v30M204 51v30M216 51v30"/></g>'
+    + '<rect x="155" y="130" width="90" height="2" fill="#B8955A"/>'
+    + '<text x="200" y="152" text-anchor="middle" ' + F + ' font-size="13" font-weight="800" fill="#F6F7F4" letter-spacing="0.5">Dr.SOD</text>'
+    + '<path d="M198 160 l-9 16 h8 l-4 14 l11 -18 h-8 z" fill="#D9BE8A"/>'
+    + '<text x="200" y="202" text-anchor="middle" ' + F + ' font-size="7.2" font-weight="700" fill="#D9BE8A" letter-spacing="1.6">ULTRA POWER</text>'
+    + '<rect x="155" y="212" width="90" height="2" fill="#B8955A"/>'
+    + '</svg>';
+};
+
+ART.slim = function(){
+  return svgOpen('sl', '#F5E7E3', '#FBF7F0') + ground()
+    + '<rect x="158" y="100" width="84" height="144" rx="22" fill="#C98F8A"/>'
+    + '<rect x="167" y="112" width="11" height="118" rx="5" fill="#ffffff" opacity=".22"/>'
+    + '<rect x="174" y="72" width="52" height="32" rx="9" fill="#FBF7F1"/>'
+    + '<rect x="174" y="92" width="52" height="6" fill="url(#sl-gold)"/>'
+    + '<rect x="171" y="134" width="58" height="84" rx="8" fill="#FFFDFB"/>'
+    + '<text x="200" y="156" text-anchor="middle" ' + F + ' font-size="12" font-weight="800" fill="#102320" letter-spacing="0.5">Dr.SOD</text>'
+    + '<rect x="189" y="163" width="22" height="2" rx="1" fill="#B8955A"/>'
+    + '<text x="200" y="180" text-anchor="middle" ' + F + ' font-size="6.8" font-weight="700" fill="#B76E63" letter-spacing="1.1">SUPER SLIM</text>'
+    + '<path d="M191 200 c4 -8 14 -8 18 0 c-4 8 -14 8 -18 0 z" fill="#EFD3CE"/>'
+    + '<path d="M200 192 v16" stroke="#B76E63" stroke-width="1" opacity=".55"/>'
+    + '</svg>';
+};
+
+ART.set = function(){
+  return svgOpen('st', '#E3EFEA', '#F8F2E6') + ground(200, 112)
+    + '<rect x="92" y="84" width="152" height="158" rx="12" fill="#1D6A5B"/>'
+    + '<rect x="100" y="92" width="136" height="142" rx="7" fill="none" stroke="#D9BE8A" stroke-opacity=".55" stroke-width="1.2"/>'
+    + '<text x="168" y="118" text-anchor="middle" ' + F + ' font-size="13" font-weight="800" fill="#F6F7F4" letter-spacing="0.5">Dr.SOD</text>'
+    + '<rect x="153" y="126" width="30" height="2" rx="1" fill="#D9BE8A"/>'
+    + '<text x="168" y="144" text-anchor="middle" ' + F + ' font-size="7" font-weight="700" fill="#D9BE8A" letter-spacing="1.2">BLOOD SUGAR</text>'
+    + '<text x="168" y="155" text-anchor="middle" ' + F + ' font-size="7" font-weight="700" fill="#D9BE8A" letter-spacing="1.2">CARE SET</text>'
+    + '<path d="M168 214 c-8 -6 -8 -15 0 -21 c8 6 8 15 0 21 z" fill="#D9BE8A" opacity=".85"/>'
+    + '<g transform="rotate(-7 147 226)">'
+    +   '<rect x="132" y="188" width="30" height="70" rx="5" fill="#F8F5EC" stroke="#D9C9A8"/>'
+    +   '<rect x="132" y="188" width="30" height="16" rx="5" fill="#B8955A"/>'
+    +   '<text x="147" y="232" text-anchor="middle" ' + F + ' font-size="6" font-weight="700" fill="#1D6A5B">ALPHA</text>'
+    + '</g>'
+    + '<g transform="rotate(5 185 230)">'
+    +   '<rect x="170" y="194" width="30" height="70" rx="5" fill="#F8F5EC" stroke="#D9C9A8"/>'
+    +   '<rect x="170" y="194" width="30" height="16" rx="5" fill="#1D6A5B"/>'
+    +   '<text x="185" y="238" text-anchor="middle" ' + F + ' font-size="6" font-weight="700" fill="#1D6A5B">STICK</text>'
+    + '</g>'
+    + '<rect x="232" y="112" width="68" height="132" rx="14" fill="#FBF9F3" stroke="#E4DCC9"/>'
+    + '<rect x="247" y="84" width="38" height="32" rx="7" fill="url(#st-gold)"/>'
+    + '<rect x="232" y="152" width="68" height="40" fill="#1D6A5B"/>'
+    + '<text x="266" y="170" text-anchor="middle" ' + F + ' font-size="9" font-weight="800" fill="#F6F7F4">Dr.SOD</text>'
+    + '<text x="266" y="182" text-anchor="middle" ' + F + ' font-size="6.5" font-weight="700" fill="#D9BE8A" letter-spacing="1">PLUS</text>'
+    + '</svg>';
+};
+
+ART.shampoo = function(){
+  return svgOpen('sh', '#E1ECE8', '#F4EFE4') + ground(200, 84)
+    + '<rect x="188" y="66" width="24" height="26" fill="#0B1917"/>'
+    + '<rect x="186" y="52" width="34" height="16" rx="4" fill="url(#sh-gold)"/>'
+    + '<path d="M218 54 h26 v11 h-26 z" fill="url(#sh-gold)"/>'
+    + '<rect x="152" y="88" width="96" height="160" rx="24" fill="#102320"/>'
+    + '<rect x="165" y="100" width="12" height="134" rx="6" fill="#ffffff" opacity=".09"/>'
+    + '<rect x="166" y="126" width="68" height="96" rx="10" fill="#F6F3EA"/>'
+    + '<text x="200" y="152" text-anchor="middle" ' + F + ' font-size="13" font-weight="800" fill="#102320" letter-spacing="0.5">Dr.SOD</text>'
+    + '<rect x="189" y="159" width="22" height="2" rx="1" fill="#B8955A"/>'
+    + '<text x="200" y="176" text-anchor="middle" ' + F + ' font-size="8" font-weight="800" fill="#1D6A5B" letter-spacing="2">NAWAMO</text>'
+    + '<text x="200" y="191" text-anchor="middle" ' + F + ' font-size="6" font-weight="600" fill="#64706B" letter-spacing="0.6">MIRACLE SHAMPOO</text>'
+    + '<path d="M200 213 c-6 -4 -6 -11 0 -15 c6 4 6 11 0 15 z" fill="#B8955A"/>'
+    + '<rect x="152" y="228" width="96" height="3" fill="#B8955A" opacity=".55"/>'
+    + '</svg>';
+};
+
+ART.booster = function(){
+  return svgOpen('bo', '#EFE9DC', '#F9F5EC') + ground(200, 76)
+    + '<rect x="190" y="44" width="20" height="22" rx="8" fill="#102320"/>'
+    + '<rect x="180" y="60" width="40" height="34" rx="8" fill="url(#bo-gold)"/>'
+    + '<g stroke="#8C6D38" stroke-opacity=".4" stroke-width="1"><path d="M190 65v24M200 65v24M210 65v24"/></g>'
+    + '<rect x="184" y="92" width="32" height="16" fill="#1B3530"/>'
+    + '<rect x="166" y="104" width="68" height="132" rx="14" fill="#2A4A42"/>'
+    + '<rect x="174" y="114" width="10" height="110" rx="5" fill="#ffffff" opacity=".12"/>'
+    + '<rect x="176" y="136" width="48" height="74" rx="7" fill="#F8F4EA"/>'
+    + '<text x="200" y="156" text-anchor="middle" ' + F + ' font-size="10.5" font-weight="800" fill="#102320">Dr.SOD</text>'
+    + '<rect x="190" y="162" width="20" height="2" rx="1" fill="#B8955A"/>'
+    + '<text x="200" y="179" text-anchor="middle" ' + F + ' font-size="6.4" font-weight="800" fill="#1D6A5B" letter-spacing="1.2">ULTRA</text>'
+    + '<text x="200" y="189" text-anchor="middle" ' + F + ' font-size="6.4" font-weight="800" fill="#1D6A5B" letter-spacing="1.2">BOOSTER</text>'
+    + '<text x="200" y="202" text-anchor="middle" ' + F + ' font-size="5.5" font-weight="600" fill="#64706B">100ml</text>'
+    + '</svg>';
+};
+
+ART.treatment = function(){
+  return svgOpen('tr', '#F3E6E1', '#FAF6EE') + ground(200, 80)
+    + '<rect x="154" y="80" width="92" height="12" rx="3" fill="#C98F8A"/>'
+    + '<g stroke="#B76E63" stroke-opacity=".5" stroke-width="1"><path d="M166 82v8M180 82v8M194 82v8M208 82v8M222 82v8M234 82v8"/></g>'
+    + '<path d="M158 92 h84 v120 q0 16 -16 16 h-52 q-16 0 -16 -16 z" fill="#EBC9C3"/>'
+    + '<rect x="168" y="100" width="11" height="114" rx="5" fill="#ffffff" opacity=".3"/>'
+    + '<rect x="169" y="118" width="62" height="88" rx="8" fill="#FBF8F3"/>'
+    + '<text x="200" y="140" text-anchor="middle" ' + F + ' font-size="11.5" font-weight="800" fill="#102320">Dr.SOD</text>'
+    + '<rect x="190" y="146" width="20" height="2" rx="1" fill="#B8955A"/>'
+    + '<text x="200" y="163" text-anchor="middle" ' + F + ' font-size="6.4" font-weight="800" fill="#B76E63" letter-spacing="1.2">PERFECT</text>'
+    + '<text x="200" y="174" text-anchor="middle" ' + F + ' font-size="6.2" font-weight="800" fill="#B76E63" letter-spacing="1">TREATMENT</text>'
+    + '<path d="M200 198 c-6 -4 -6 -11 0 -15 c6 4 6 11 0 15 z" fill="#C98F8A"/>'
+    + '<rect x="178" y="222" width="44" height="28" rx="8" fill="url(#tr-gold)"/>'
+    + '</svg>';
+};
+
+ART.suncream = function(){
+  return svgOpen('su', '#F7E9E0', '#FCF8F1') + ground(200, 80)
+    + '<circle cx="200" cy="64" r="24" fill="#E9B7AE" opacity=".26"/>'
+    + '<rect x="154" y="82" width="92" height="10" rx="3" fill="#C98F8A"/>'
+    + '<g stroke="#B76E63" stroke-opacity=".5" stroke-width="1"><path d="M166 84v6M180 84v6M194 84v6M208 84v6M222 84v6M234 84v6"/></g>'
+    + '<path d="M158 94 h84 v116 q0 16 -16 16 h-52 q-16 0 -16 -16 z" fill="#FCFAF5" stroke="#E9DCD1" stroke-width="1.2"/>'
+    + '<rect x="168" y="104" width="11" height="106" rx="5" fill="#ffffff" opacity=".8"/>'
+    + '<rect x="170" y="116" width="60" height="92" rx="8" fill="#FDF4F0"/>'
+    + '<g transform="translate(200 138)"><circle r="6.5" fill="#D9A55F"/><g stroke="#D9A55F" stroke-width="1.6" stroke-linecap="round"><path d="M0 -11v-4M0 11v4M-11 0h-4M11 0h4M-7.8 -7.8l-2.8 -2.8M7.8 7.8l2.8 2.8M7.8 -7.8l2.8 -2.8M-7.8 7.8l-2.8 2.8"/></g></g>'
+    + '<text x="200" y="166" text-anchor="middle" ' + F + ' font-size="11.5" font-weight="800" fill="#102320">Dr.SOD</text>'
+    + '<text x="200" y="180" text-anchor="middle" ' + F + ' font-size="6.4" font-weight="800" fill="#B76E63" letter-spacing="1.1">PINK TONE-UP</text>'
+    + '<text x="200" y="192" text-anchor="middle" ' + F + ' font-size="5.6" font-weight="600" fill="#64706B">SPF50+ PA++++</text>'
+    + '<rect x="174" y="222" width="52" height="28" rx="8" fill="#C98F8A"/>'
+    + '</svg>';
+};
+
+/* ============================================================
+   유틸
+   ============================================================ */
+const $ = function(id){ return document.getElementById(id); };
+function won(n){ return Number(n).toLocaleString('ko-KR') + "원"; }
+function discountPct(p){ return Math.round((1 - p.member / p.regular) * 100); }
+function savingOf(p){ return p.regular - p.member; }
+function byId(id){ return PRODUCTS.find(function(p){ return p.id === id; }); }
+function josa(name, a, b){
+  const ch = String(name).trim().slice(-1);
+  const code = ch.charCodeAt(0);
+  if(code >= 0xAC00 && code <= 0xD7A3) return ((code - 0xAC00) % 28 > 0) ? a : b;
+  return b;
+}
+function tagClass(tag){
+  if(tag === "베스트") return "b-best";
+  if(tag === "NEW") return "b-new";
+  if(tag === "세트") return "b-set";
+  return "b-hot";
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+  });
+}
+function shortWon(n){
+  if(n >= 10000 && n % 10000 === 0) return (n / 10000) + "만원+";
+  return won(n) + "+";
+}
+function safeSessionGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+function safeSessionSet(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} }
+function safeSessionDel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+function safeLocalGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function safeLocalSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+/* ============================================================
+   상태
+   ============================================================ */
+const state = {
+  cat: "전체",
+  q: "",
+  cart: [],
+  detailId: null,
+  detailQty: 1
+};
+
+let toastTimer = null;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
+
+/* ============================================================
+   설정 반영
+   ============================================================ */
+function applyConfig(){
+  document.title = MALL_CONFIG.mallName;
+  document.querySelectorAll('[data-cfg="mallName"]').forEach(function(el){ el.textContent = MALL_CONFIG.mallName; });
+  document.querySelectorAll('[data-cfg="contactLabel"]').forEach(function(el){ el.textContent = MALL_CONFIG.contactLabel; });
+  document.querySelectorAll('[data-cfg="bankInfo"]').forEach(function(el){ el.textContent = MALL_CONFIG.bankInfo; });
+  document.querySelectorAll('[data-partner-link]').forEach(function(a){
+    if(MALL_CONFIG.partnerUrl){ a.href = MALL_CONFIG.partnerUrl; a.hidden = false; }
+    else { a.hidden = true; }
+  });
+  document.querySelectorAll('[data-cfg="referrerId"]').forEach(function(el){ el.textContent = MALL_CONFIG.referrerId; });
+
+  // 카톡 문의: 오픈채팅 주소가 있으면 열기 버튼, 없으면 준비 중 안내
+  var kakaoOpen = $("kakaoOpenLink"), kakaoReady = $("kakaoReady");
+  if(MALL_CONFIG.kakaoOpenChatUrl){
+    kakaoOpen.href = MALL_CONFIG.kakaoOpenChatUrl;
+    kakaoOpen.hidden = false;
+    kakaoReady.hidden = true;
+  } else {
+    kakaoOpen.hidden = true;
+    kakaoOpen.removeAttribute("href");
+    kakaoReady.hidden = false;
+  }
+
+  const hint = $("gateHint");
+  if(MALL_CONFIG.showPreviewHint && MALL_CONFIG.inviteCodes.length){
+    hint.hidden = false;
+    $("hintCode").textContent = MALL_CONFIG.inviteCodes.join(" / ");
+  } else {
+    hint.hidden = true;
+  }
+
+  const maxPct = Math.max.apply(null, PRODUCTS.map(discountPct));
+  $("statCount").textContent = PRODUCTS.length + "종";
+  $("statDiscount").textContent = "최대 " + maxPct + "%";
+  $("perkDiscountSub").textContent = "최대 " + maxPct + "% 회원 할인";
+  $("statFree").textContent = shortWon(MALL_CONFIG.freeShippingThreshold);
+  $("perkFreeSub").textContent = shortWon(MALL_CONFIG.freeShippingThreshold).replace("+", "") + " 이상 구매 시";
+  $("heroSub").textContent = "초대코드로 입장한 회원님께만 공개되는 프라이빗 스토어입니다. 리쏘드 공식 라인업 " + PRODUCTS.length + "종을 회원 전용가로 만나보세요.";
+}
+
+/* ============================================================
+   초대코드 게이트
+   ============================================================ */
+function showGateError(msg){
+  $("gateErr").textContent = msg;
+  $("gateField").classList.add("invalid");
+  $("inviteInput").setAttribute("aria-invalid", "true");
+}
+function clearGateError(){
+  $("gateErr").textContent = "";
+  $("gateField").classList.remove("invalid");
+  $("inviteInput").removeAttribute("aria-invalid");
+}
+function shakeGate(){
+  const card = $("gateCard");
+  card.classList.remove("shake");
+  void card.offsetWidth;
+  card.classList.add("shake");
+}
+function tryUnlock(e){
+  if(e) e.preventDefault();
+  const input = $("inviteInput");
+  const val = input.value.trim();
+  if(!val){ showGateError("초대코드를 입력해 주세요."); shakeGate(); input.focus(); return; }
+  const ok = MALL_CONFIG.inviteCodes.some(function(c){ return String(c).toUpperCase() === val.toUpperCase(); });
+  if(ok){
+    safeSessionSet(SESSION_KEY, "1");
+    clearGateError();
+    input.value = "";
+    showApp(true);
+  } else {
+    showGateError("초대코드가 일치하지 않습니다. 운영자에게 받은 코드를 다시 확인해 주세요.");
+    shakeGate();
+    input.select();
+  }
+}
+function showApp(welcome){
+  $("gate").hidden = true;
+  $("app").hidden = false;
+  renderGrid();
+  renderCart();
+  if(welcome){
+    toast("환영합니다! 회원 전용가가 열렸습니다.");
+  }
+}
+function lockMall(){
+  closeCart();
+  closeDetail();
+  closeOrder();
+  closeGuide();
+  closeKakao();
+  safeSessionDel(SESSION_KEY);
+  $("app").hidden = true;
+  $("gate").hidden = false;
+  clearGateError();
+  $("inviteInput").value = "";
+  window.scrollTo(0, 0);
+  setTimeout(function(){ try{ $("inviteInput").focus(); }catch(e){} }, 60);
+}
+
+/* ============================================================
+   상품 목록
+   ============================================================ */
+function buildTabs(){
+  $("tabs").innerHTML = CATEGORIES.map(function(c){
+    return '<button type="button" class="tab' + (c === state.cat ? " active" : "") + '" role="tab" aria-selected="' + (c === state.cat) + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+  }).join("");
+}
+
+function matchesQuery(p, q){
+  if(!q) return true;
+  const hay = (p.name + " " + p.cat + " " + p.spec + " " + p.tag + " " + p.desc).toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){ return hay.indexOf(t) !== -1; });
+}
+
+function cardHTML(p){
+  const off = discountPct(p);
+  return '<article class="card" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + escapeHtml(p.name) + ' 상세 보기">'
+    + '<div class="card-art">'
+    + '<span class="badge ' + tagClass(p.tag) + '">' + p.tag + '</span>'
+    + '<div class="art-svg">' + ART[p.art]() + '</div>'
+    + '</div>'
+    + '<div class="card-body">'
+    + '<span class="card-cat">' + p.cat + '</span>'
+    + '<h3 class="card-name">' + p.name + '</h3>'
+    + '<p class="card-spec">' + p.spec + '</p>'
+    + '<div class="card-price">'
+    + '<span class="price-now">' + p.member.toLocaleString('ko-KR') + '<small>원</small></span>'
+    + '<span class="price-old">' + p.regular.toLocaleString('ko-KR') + '원</span>'
+    + '<span class="price-off">-' + off + '%</span>'
+    + '</div>'
+    + '<div class="card-foot">'
+    + '<span class="card-more">상세 보기</span>'
+    + '<button type="button" class="quick-add" data-add="' + p.id + '" aria-label="' + escapeHtml(p.name) + ' 장바구니 담기">장바구니 담기</button>'
+    + '</div>'
+    + '</div>'
+    + '</article>';
+}
+
+function renderGrid(){
+  const list = PRODUCTS.filter(function(p){
+    return (state.cat === "전체" || p.cat === state.cat) && matchesQuery(p, state.q.trim());
+  });
+  $("grid").innerHTML = list.map(cardHTML).join("");
+  $("grid").hidden = list.length === 0;
+  $("emptyState").hidden = list.length !== 0;
+  $("resultCount").textContent = (list.length === PRODUCTS.length) ? (list.length + "개 상품") : (list.length + " / " + PRODUCTS.length + "개 상품");
+}
+
+function setCategory(cat){
+  state.cat = cat;
+  document.querySelectorAll(".tab").forEach(function(t){
+    const on = t.getAttribute("data-cat") === cat;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  renderGrid();
+}
+
+/* ============================================================
+   장바구니
+   ============================================================ */
+function loadCart(){
+  try{
+    const raw = safeLocalGet(CART_KEY);
+    if(!raw) return;
+    const arr = JSON.parse(raw);
+    if(Array.isArray(arr)){
+      state.cart = arr.filter(function(it){ return it && byId(it.id) && Number(it.qty) > 0; })
+                      .map(function(it){ return { id: it.id, qty: Math.max(1, Math.floor(Number(it.qty))) }; });
+    }
+  }catch(e){ state.cart = []; }
+}
+function saveCart(){
+  safeLocalSet(CART_KEY, JSON.stringify(state.cart));
+}
+function totals(){
+  let regular = 0, member = 0, count = 0;
+  state.cart.forEach(function(it){
+    const p = byId(it.id); if(!p) return;
+    regular += p.regular * it.qty;
+    member += p.member * it.qty;
+    count += it.qty;
+  });
+  const shipping = count === 0 ? 0 : (member >= MALL_CONFIG.freeShippingThreshold ? 0 : MALL_CONFIG.shippingFee);
+  return { regular: regular, member: member, saving: regular - member, shipping: shipping, total: member + shipping, count: count };
+}
+function addToCart(id, qty){
+  qty = qty || 1;
+  const ex = state.cart.find(function(it){ return it.id === id; });
+  if(ex) ex.qty += qty; else state.cart.push({ id: id, qty: qty });
+  saveCart();
+  renderCart();
+  const badge = $("cartBadge");
+  badge.classList.remove("bump");
+  void badge.offsetWidth;
+  badge.classList.add("bump");
+}
+function changeQty(id, delta){
+  const it = state.cart.find(function(i){ return i.id === id; });
+  if(!it) return;
+  it.qty += delta;
+  if(it.qty <= 0){
+    state.cart = state.cart.filter(function(i){ return i.id !== id; });
+  }
+  saveCart();
+  renderCart();
+}
+function removeItem(id){
+  state.cart = state.cart.filter(function(i){ return i.id !== id; });
+  saveCart();
+  renderCart();
+  toast("장바구니에서 삭제했습니다.");
+}
+function cartItemHTML(it){
+  const p = byId(it.id);
+  return '<div class="ci" data-id="' + p.id + '">'
+    + '<div class="ci-thumb">' + ART[p.art]() + '</div>'
+    + '<div class="ci-main">'
+    + '<div class="ci-top"><p class="ci-name">' + p.name + '</p><button type="button" class="ci-del" data-action="remove" aria-label="' + escapeHtml(p.name) + ' 삭제">삭제</button></div>'
+    + '<p class="ci-spec">' + p.spec + '</p>'
+    + '<div class="ci-bot">'
+    + '<div class="stepper sm" role="group" aria-label="' + escapeHtml(p.name) + ' 수량 조절">'
+    + '<button type="button" data-action="dec" aria-label="수량 감소">−</button>'
+    + '<span class="qty-val">' + it.qty + '</span>'
+    + '<button type="button" data-action="inc" aria-label="수량 증가">+</button>'
+    + '</div>'
+    + '<div class="ci-price">' + won(p.member * it.qty) + '<small>' + won(p.regular * it.qty) + '</small></div>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+function renderCart(){
+  const t = totals();
+  const badge = $("cartBadge");
+  badge.textContent = t.count;
+  badge.hidden = t.count === 0;
+  $("cartCount").textContent = "총 " + t.count + "개";
+
+  if(state.cart.length === 0){
+    $("cartItems").innerHTML = '<div class="cart-empty">'
+      + '<div class="ce-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>'
+      + '<p>장바구니가 비어 있습니다</p><span>마음에 드는 상품을 담아 보세요.</span>'
+      + '<button type="button" class="btn btn-ghost" id="emptyBrowse">상품 둘러보기</button>'
+      + '</div>';
+    $("cartSummary").hidden = true;
+    $("checkoutBtn").disabled = true;
+    return;
+  }
+
+  $("cartItems").innerHTML = state.cart.map(cartItemHTML).join("");
+  $("cartSummary").hidden = false;
+  $("checkoutBtn").disabled = false;
+
+  $("sumRegular").textContent = won(t.regular);
+  $("sumSaving").textContent = "-" + won(t.saving);
+  $("sumShipping").textContent = t.shipping === 0 ? "무료" : won(t.shipping);
+  $("sumTotal").textContent = won(t.total);
+
+  const threshold = MALL_CONFIG.freeShippingThreshold;
+  if(t.member >= threshold){
+    $("freeText").innerHTML = "무료배송이 적용되었습니다";
+    $("freeFill").style.width = "100%";
+    $("shipNote").textContent = "회원가 " + won(threshold) + " 이상 무료";
+  } else {
+    const remain = threshold - t.member;
+    $("freeText").innerHTML = "무료배송까지 <b>" + won(remain) + "</b> 남았어요";
+    $("freeFill").style.width = Math.max(0, Math.min(100, (t.member / threshold) * 100)) + "%";
+    $("shipNote").textContent = won(threshold) + " 이상 무료";
+  }
+}
+
+function openCart(){
+  closeKakao();
+  $("cartDrawer").classList.add("open");
+  $("cartDrawer").setAttribute("aria-hidden", "false");
+  $("scrim").classList.add("show");
+  renderCart();
+  syncScrollLock();
+}
+function closeCart(){
+  $("cartDrawer").classList.remove("open");
+  $("cartDrawer").setAttribute("aria-hidden", "true");
+  $("scrim").classList.remove("show");
+  syncScrollLock();
+}
+function syncScrollLock(){
+  const anyOpen = $("cartDrawer").classList.contains("open")
+    || $("detailModal").classList.contains("open")
+    || $("orderModal").classList.contains("open")
+    || $("guideModal").classList.contains("open");
+  document.body.classList.toggle("no-scroll", anyOpen);
+  // 장바구니·모달이 열리면 우측 하단 카톡 문의 버튼은 뒤로 가려 겹치지 않게 함
+  document.body.classList.toggle("overlay-open", anyOpen);
+}
+
+/* ============================================================
+   공식몰 회원가입 안내 모달 · 카톡 문의
+   ============================================================ */
+function openGuide(){
+  closeKakao();
+  if($("guideModal").classList.contains("open")) return;
+  $("guideModal").classList.add("open");
+  $("guideModal").setAttribute("aria-hidden", "false");
+  syncScrollLock();
+}
+function closeGuide(){
+  $("guideModal").classList.remove("open");
+  $("guideModal").setAttribute("aria-hidden", "true");
+  syncScrollLock();
+}
+function openKakao(){
+  $("kakaoPanel").classList.add("open");
+  $("kakaoPanel").setAttribute("aria-hidden", "false");
+  $("kakaoFabBtn").setAttribute("aria-expanded", "true");
+}
+function closeKakao(){
+  if(!$("kakaoPanel").classList.contains("open")) return;
+  $("kakaoPanel").classList.remove("open");
+  $("kakaoPanel").setAttribute("aria-hidden", "true");
+  $("kakaoFabBtn").setAttribute("aria-expanded", "false");
+}
+function toggleKakao(){
+  if($("kakaoPanel").classList.contains("open")) closeKakao();
+  else openKakao();
+}
+function copyReferrer(btn){
+  const id = MALL_CONFIG.referrerId;
+  if(!id){ toast("추천인 ID가 설정되지 않았습니다."); return; }
+  copyPlain(id).then(function(ok){
+    if(ok){
+      toast("추천인 ID(" + id + ")가 복사되었습니다");
+      if(btn){ const old = btn.textContent; btn.textContent = "복사 완료"; setTimeout(function(){ btn.textContent = old; }, 2000); }
+    } else {
+      toast("추천인 ID를 길게 눌러 복사해 주세요: " + id);
+    }
+  });
+}
+function kakaoGoCart(){
+  closeKakao();
+  if(!$("gate").hidden){
+    toast("초대코드를 입력해 입장한 뒤 주문서를 작성할 수 있습니다.");
+    setTimeout(function(){ try{ $("inviteInput").focus(); }catch(e){} }, 120);
+    return;
+  }
+  openCart();
+}
+
+/* ============================================================
+   상품 상세 모달
+   ============================================================ */
+function renderDetailPrice(){
+  const p = byId(state.detailId);
+  if(!p) return;
+  $("dQty").textContent = state.detailQty;
+  $("dTotal").textContent = won(p.member * state.detailQty);
+  $("dAdd").textContent = "장바구니 담기 · " + won(p.member * state.detailQty);
+}
+function openDetail(id){
+  const p = byId(id);
+  if(!p) return;
+  closeKakao();
+  state.detailId = id;
+  state.detailQty = 1;
+  $("dArt").innerHTML = ART[p.art]();
+  $("dBadge").textContent = p.tag;
+  $("dBadge").className = "badge " + tagClass(p.tag);
+  $("dCat").textContent = p.cat;
+  $("dTitle").textContent = p.name;
+  $("dSpec").textContent = p.spec;
+  $("dDesc").textContent = p.desc;
+  $("dRegular").textContent = won(p.regular);
+  $("dSave").textContent = "-" + won(savingOf(p)) + " (-" + discountPct(p) + "%)";
+  $("dMember").textContent = won(p.member);
+  renderDetailPrice();
+  $("detailModal").classList.add("open");
+  $("detailModal").setAttribute("aria-hidden", "false");
+  syncScrollLock();
+}
+function closeDetail(){
+  $("detailModal").classList.remove("open");
+  $("detailModal").setAttribute("aria-hidden", "true");
+  syncScrollLock();
+}
+function detailQtyChange(delta){
+  state.detailQty = Math.max(1, Math.min(99, state.detailQty + delta));
+  renderDetailPrice();
+}
+
+/* ============================================================
+   주문서
+   ============================================================ */
+function renderOrderSummary(){
+  const t = totals();
+  const rows = state.cart.map(function(it){
+    const p = byId(it.id);
+    return '<div class="osum-item"><span>' + p.name + ' <span class="qty">× ' + it.qty + '</span></span><span>' + won(p.member * it.qty) + '</span></div>';
+  }).join("");
+  $("orderSummary").innerHTML = rows
+    + '<div class="osum-item"><span>배송비</span><span>' + (t.shipping === 0 ? "무료" : won(t.shipping)) + '</span></div>'
+    + '<div class="osum-total"><span>총 결제금액</span><span>' + won(t.total) + '</span></div>';
+}
+function openOrder(){
+  if(state.cart.length === 0) return;
+  closeKakao();
+  renderOrderSummary();
+  $("oErr").textContent = "";
+  clearFieldErrors();
+  $("orderNote").textContent = "• 입금 계좌는 주문서에도 함께 포함되어 전달됩니다.";
+  $("orderModal").classList.add("open");
+  $("orderModal").setAttribute("aria-hidden", "false");
+  syncScrollLock();
+}
+function closeOrder(){
+  $("orderModal").classList.remove("open");
+  $("orderModal").setAttribute("aria-hidden", "true");
+  syncScrollLock();
+}
+function clearFieldErrors(){
+  ["fName", "fPhone", "fAddr", "fMemo"].forEach(function(id){ $(id).classList.remove("invalid"); });
+}
+function buildOrderText(){
+  const t = totals();
+  const now = new Date();
+  const pad = function(n){ return String(n).padStart(2, "0"); };
+  const stamp = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+  const lines = [];
+  lines.push("[" + MALL_CONFIG.mallName + " 주문서]");
+  lines.push("주문일시: " + stamp);
+  lines.push("주문자: " + $("oName").value.trim());
+  lines.push("연락처: " + $("oPhone").value.trim());
+  lines.push("주소: " + $("oAddr").value.trim());
+  lines.push("요청사항: " + ($("oMemo").value.trim() || "없음"));
+  lines.push("");
+  lines.push("■ 주문 상품");
+  state.cart.forEach(function(it, i){
+    const p = byId(it.id);
+    lines.push((i + 1) + ". " + p.name + " (" + p.spec + ") × " + it.qty + " = " + won(p.member * it.qty));
+  });
+  lines.push("");
+  lines.push("상품 합계(회원가): " + won(t.member));
+  lines.push("회원 할인 절약: -" + won(t.saving) + " (소비자가 " + won(t.regular) + ")");
+  lines.push("배송비: " + (t.shipping === 0 ? "무료" : won(t.shipping)));
+  lines.push("총 결제금액: " + won(t.total));
+  lines.push("");
+  lines.push("※ 입금 계좌: " + MALL_CONFIG.bankInfo);
+  lines.push("※ 입금 후 이 주문서를 운영자 카카오톡 또는 문자로 보내 주세요.");
+  if(MALL_CONFIG.partnerUrl) lines.push("※ 공식몰 직접 구매: " + MALL_CONFIG.partnerUrl);
+  lines.push("※ " + MALL_CONFIG.contactLabel);
+  return lines.join("\n");
+}
+function generateOrder(){
+  if(state.cart.length === 0){ toast("장바구니가 비어 있습니다."); return; }
+  const name = $("oName").value.trim();
+  const phone = $("oPhone").value.trim();
+  const addr = $("oAddr").value.trim();
+  clearFieldErrors();
+  $("oErr").textContent = "";
+  let firstBad = null;
+  if(!name){ $("fName").classList.add("invalid"); firstBad = firstBad || $("oName"); }
+  const digits = phone.replace(/[^0-9]/g, "");
+  if(!phone){
+    $("fPhone").classList.add("invalid");
+    $("oErr").textContent = phone ? "연락처를 정확히 입력해 주세요." : "주문자 성함과 연락처를 입력해 주세요.";
+    firstBad = firstBad || $("oPhone");
+  } else if(digits.length < 9 || digits.length > 11){
+    $("fPhone").classList.add("invalid");
+    $("oErr").textContent = "연락처를 정확히 입력해 주세요. (예: 010-0000-0000)";
+    firstBad = firstBad || $("oPhone");
+  }
+  if(!addr){ $("fAddr").classList.add("invalid"); firstBad = firstBad || $("oAddr"); }
+  if(firstBad){
+    if(!$("oErr").textContent) $("oErr").textContent = "성함·연락처·주소를 모두 입력해 주세요.";
+    firstBad.focus();
+    return;
+  }
+
+  renderOrderSummary();
+  const text = buildOrderText();
+  $("orderText").value = text;
+  $("genBox").hidden = false;
+  $("genOrderBtn").textContent = "주문서 다시 생성";
+  $("copyNote").textContent = "복사한 주문서를 운영자 카카오톡 또는 문자로 보내 주시면 입금 계좌를 안내드립니다.";
+  $("copyNote").classList.remove("ok");
+  $("copyBtn").innerHTML = ICON_COPY + "클립보드에 복사";
+  $("genBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  return text;
+}
+
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function legacyCopy(text){
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copyPlain(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function copyBank(btn){
+  const text = MALL_CONFIG.bankInfo;
+  copyPlain(text).then(function(ok){
+    if(ok){
+      toast("입금 계좌가 복사되었습니다");
+      const old = btn.textContent;
+      btn.textContent = "복사 완료";
+      setTimeout(function(){ btn.textContent = old; }, 2000);
+    } else {
+      toast("계좌를 직접 선택해 복사해 주세요: " + text);
+    }
+  });
+}
+
+async function copyOrderText(){
+  const ta = $("orderText");
+  const text = ta.value;
+  if(!text){ toast("먼저 주문서 텍스트를 생성해 주세요."); return; }
+  let ok = false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  }catch(e){ ok = false; }
+
+  if(!ok){
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+  }
+
+  if(ok){
+    $("copyNote").textContent = "주문서가 복사되었습니다. 카카오톡 또는 문자로 운영자에게 붙여넣어 보내 주세요.";
+    $("copyNote").classList.add("ok");
+    $("copyBtn").innerHTML = ICON_CHECK + "복사 완료";
+    toast("주문서가 복사되었습니다");
+    setTimeout(function(){
+      if($("copyBtn")) $("copyBtn").innerHTML = ICON_COPY + "클립보드에 복사";
+    }, 2400);
+  } else {
+    ta.focus();
+    ta.select();
+    try{ ta.setSelectionRange(0, text.length); }catch(e){}
+    $("copyNote").textContent = "자동 복사가 지원되지 않는 환경입니다. 위 주문서 텍스트를 길게 눌러 전체 선택 후 복사해 주세요.";
+    $("copyNote").classList.remove("ok");
+    toast("주문서 텍스트를 선택했습니다. 길게 눌러 복사해 주세요");
+  }
+}
+
+/* ============================================================
+   이벤트 연결 & 초기화
+   ============================================================ */
+function bindEvents(){
+  // gate
+  $("gateForm").addEventListener("submit", tryUnlock);
+  $("inviteInput").addEventListener("input", clearGateError);
+
+  // header
+  $("cartBtn").addEventListener("click", openCart);
+  $("lockBtn").addEventListener("click", lockMall);
+
+  // tabs
+  $("tabs").addEventListener("click", function(e){
+    const tab = e.target.closest(".tab");
+    if(tab) setCategory(tab.getAttribute("data-cat"));
+  });
+
+  // search
+  $("searchInput").addEventListener("input", function(e){
+    state.q = e.target.value;
+    renderGrid();
+  });
+
+  // grid
+  $("grid").addEventListener("click", function(e){
+    const addBtn = e.target.closest("[data-add]");
+    if(addBtn){
+      e.stopPropagation();
+      const id = addBtn.getAttribute("data-add");
+      addToCart(id, 1);
+      const p = byId(id);
+      toast(p.name + (josa(p.name, "을", "를")) + " 장바구니에 담았습니다");
+      return;
+    }
+    const card = e.target.closest(".card");
+    if(card) openDetail(card.getAttribute("data-id"));
+  });
+  $("grid").addEventListener("keydown", function(e){
+    if(e.key !== "Enter" && e.key !== " ") return;
+    if(e.target.closest("[data-add]")) return;
+    const card = e.target.closest(".card");
+    if(card){ e.preventDefault(); openDetail(card.getAttribute("data-id")); }
+  });
+
+  // cart drawer
+  $("cartClose").addEventListener("click", closeCart);
+  $("scrim").addEventListener("click", closeCart);
+  $("cartItems").addEventListener("click", function(e){
+    if(e.target.closest("#emptyBrowse")){
+      closeCart();
+      const cat = $("catalog");
+      if(cat) cat.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    const btn = e.target.closest("[data-action]");
+    if(!btn) return;
+    const row = btn.closest(".ci");
+    if(!row) return;
+    const id = row.getAttribute("data-id");
+    const action = btn.getAttribute("data-action");
+    if(action === "inc") changeQty(id, 1);
+    else if(action === "dec") changeQty(id, -1);
+    else if(action === "remove") removeItem(id);
+  });
+  $("checkoutBtn").addEventListener("click", openOrder);
+
+  // detail modal
+  $("detailClose").addEventListener("click", closeDetail);
+  $("detailModal").querySelector(".modal-bg").addEventListener("click", closeDetail);
+  $("dMinus").addEventListener("click", function(){ detailQtyChange(-1); });
+  $("dPlus").addEventListener("click", function(){ detailQtyChange(1); });
+  $("dAdd").addEventListener("click", function(){
+    if(!state.detailId) return;
+    const id = state.detailId;
+    const qty = state.detailQty;
+    addToCart(id, qty);
+    closeDetail();
+    openCart();
+    toast(byId(id).name + " " + qty + "개를 담았습니다");
+  });
+
+  // order modal
+  $("orderClose").addEventListener("click", closeOrder);
+  $("orderModal").querySelector(".modal-bg").addEventListener("click", closeOrder);
+  $("genOrderBtn").addEventListener("click", generateOrder);
+  $("copyBtn").addEventListener("click", copyOrderText);
+  ["oName", "oPhone", "oAddr", "oMemo"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      $(id).closest(".field").classList.remove("invalid");
+      $("oErr").textContent = "";
+    });
+  });
+
+  // 계좌 복사 버튼
+  document.querySelectorAll("[data-copy-bank]").forEach(function(btn){
+    btn.addEventListener("click", function(){ copyBank(btn); });
+  });
+
+  // 추천인 ID 복사 버튼
+  document.querySelectorAll("[data-copy-referrer]").forEach(function(btn){
+    btn.addEventListener("click", function(){ copyReferrer(btn); });
+  });
+
+  // 회원가입 안내 모달 열기 (배너·히어로)
+  document.querySelectorAll("[data-open-guide]").forEach(function(btn){
+    btn.addEventListener("click", function(e){ e.preventDefault(); openGuide(); });
+  });
+  $("guideClose").addEventListener("click", closeGuide);
+  $("guideModal").querySelector(".modal-bg").addEventListener("click", closeGuide);
+
+  // '공식몰 직접 구매' 버튼: 바로 나가지 않고 회원가입 3단계 안내 모달을 먼저 보여줌
+  document.addEventListener("click", function(e){
+    const a = e.target.closest("a[data-partner-link]");
+    if(!a || a.closest("#guideModal")) return;
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openGuide();
+  });
+
+  // 카톡 문의
+  $("kakaoFabBtn").addEventListener("click", function(e){ e.stopPropagation(); toggleKakao(); });
+  $("kakaoClose").addEventListener("click", closeKakao);
+  $("kakaoCartBtn").addEventListener("click", kakaoGoCart);
+  document.addEventListener("click", function(e){
+    if(!$("kakaoPanel").classList.contains("open")) return;
+    if(e.target.closest("#kakaoPanel") || e.target.closest("#kakaoFab")) return;
+    closeKakao();
+  });
+
+  // esc
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "Escape") return;
+    if($("guideModal").classList.contains("open")) closeGuide();
+    else if($("orderModal").classList.contains("open")) closeOrder();
+    else if($("detailModal").classList.contains("open")) closeDetail();
+    else if($("cartDrawer").classList.contains("open")) closeCart();
+    else if($("kakaoPanel").classList.contains("open")) closeKakao();
+  });
+}
+
+function init(){
+  applyConfig();
+  buildTabs();
+  bindEvents();
+  loadCart();
+  renderGrid();
+  renderCart();
+
+  if(safeSessionGet(SESSION_KEY) === "1"){
+    $("gate").hidden = true;
+    $("app").hidden = false;
+  } else {
+    $("gate").hidden = false;
+    $("app").hidden = true;
+    setTimeout(function(){ try{ $("inviteInput").focus(); }catch(e){} }, 80);
+  }
+}
+init();
+</script>
+</body>
+</html>
